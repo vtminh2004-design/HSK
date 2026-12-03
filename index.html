@@ -8298,7 +8298,7 @@ function oral3Next() {
   oral3Py = oral3Vi = oral3Ans = false; oral3Ai = 0; oral3Render();
 }
 function oral3Speak(k) { const q = oral3Deck[oral3I]; if (!q) return; if (k === 'a') speakSafe((q.alts[oral3Ai] || q.alts[0]).a); else speakSafe(q[k]); }
-const H3_CARDS = ["h3aCard", "h3bCard", "h3cCard", "h3dCard", "h3eCard", "h3sCard", "h3nCard", "dlg3Card"];
+const H3_CARDS = ["h3aCard", "h3bCard", "h3cCard", "h3dCard", "h3eCard", "h3sCard", "h3nCard", "dlg3Card", "oral3Card"];
 
 /* ===== HSK3: Đối đáp phản xạ ===== */
 Object.entries({"盒":"hé","盒子":"hézi","代替":"dàitì","担":"dān","担任":"dānrèn","马虎":"mǎhu","虎":"hǔ","尊敬":"zūnjìng","辞职":"cízhí","练":"liàn","深":"shēn","油":"yóu","汽油":"qìyóu","官":"guān","外交官":"wàijiāoguān","后悔":"hòuhuǐ","悔":"huǐ","选":"xuǎn","碰":"pèng","充":"chōng","充电":"chōngdiàn","载":"zǎi","下载":"xiàzǎi","报":"bào","踩":"cǎi","怪":"guài","放松":"fàngsōng","松":"sōng","网络":"wǎngluò","络":"luò","现":"xiàn","出现":"chūxiàn","巧克力":"qiǎokèlì","巧克":"qiǎokè","专":"zhuān","专门":"zhuānmén","怎":"zěn","怎样":"zěnyàng","宽":"kuān","切":"qiē","汽油味":"qìyóu wèi","味":"wèi"}).forEach(([k, v]) => { if (!(k in PYD)) PYD[k] = v; });
