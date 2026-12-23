@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f3f5f9" id="themeMeta">
-<script>try{if(localStorage.getItem("hsk_dark")==="1")document.documentElement.classList.add("dark")}catch(e){}</script>
+<script>try{if(localStorage.getItem("hsk_dark")==="1")document.documentElement.classList.add("dark");else if(localStorage.getItem("hsk_sepia")==="1")document.documentElement.classList.add("sepia")}catch(e){}</script>
 <title>Web học của Kato=))</title>
 <meta name="description" content="Web học của Kato=))">
 <meta property="og:title" content="Web học của Kato=))">
@@ -511,6 +511,15 @@ html.dark .container .pic,
 html.dark .container .ex-ico,
 html.dark .donate-box img{filter:invert(1) hue-rotate(180deg)}
 html.dark .container .panel{background:#dcdcdc}
+
+/* ===== Nền vàng: phủ một lớp màu kem lên toàn trang (trắng -> #faf6ea, nền -> #f5eedc) ===== */
+html.sepia body{background:#faf7f0}
+html.sepia::after{content:"";position:fixed;inset:0;background:#faf6ea;mix-blend-mode:multiply;pointer-events:none;z-index:2147483647}
+html.sepia{--line:#e6d5b4}
+.theme-row{grid-column:1/-1;display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.theme-row button{flex:1;border-radius:0;background:#fff;color:#334155;padding:8px;font-size:13px}
+.theme-row button+button{border-left:1px solid var(--line)}
+.theme-row button.on{background:var(--red-soft);color:var(--red)}
 </style>
 <style>
 .ui-dlg-ov{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.55)}
@@ -545,7 +554,11 @@ html.dark .ui-dlg-no{background:#334155;color:#e2e8f0}
     <option value="1.2">Nhanh</option>
   </select>
   <button class="toggle-btn" onclick="testVoice()">🔊 Thử giọng</button>
-  <button class="toggle-btn" id="darkBtn" onclick="toggleDark()">🌙 Chế độ tối: Tắt</button>
+  <div class="theme-row" role="group" aria-label="Màu nền">
+    <button type="button" data-theme-opt="sepia" onclick="setTheme('sepia')">Vàng</button>
+    <button type="button" data-theme-opt="light" onclick="setTheme('light')">Sáng</button>
+    <button type="button" data-theme-opt="dark" onclick="setTheme('dark')">Tối</button>
+  </div>
 </div>
 <div class="voice-note hidden" id="voiceNote"></div></div></details>
 </div>
@@ -10110,20 +10123,27 @@ function uiAlert(msg) { uiDialog(msg, false); }
 })();
 </script>
 <script>
-/* Chế độ tối: lưu lựa chọn trong localStorage (khóa hsk_dark) */
-function applyDark(on) {
-  document.documentElement.classList.toggle("dark", !!on);
-  const b = document.getElementById("darkBtn");
-  if (b) { b.textContent = "🌙 Chế độ tối: " + (on ? "Bật" : "Tắt"); b.classList.toggle("on", !!on); b.setAttribute("aria-pressed", on ? "true" : "false"); }
+/* Màu nền Vàng / Sáng / Tối: lưu trong localStorage (khóa hsk_dark, hsk_sepia) */
+function applyTheme(t) {
+  const c = document.documentElement.classList;
+  c.toggle("dark", t === "dark");
+  c.toggle("sepia", t === "sepia");
+  document.querySelectorAll("[data-theme-opt]").forEach(btn => {
+    const on = btn.dataset.themeOpt === t;
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
   const m = document.getElementById("themeMeta");
-  if (m) m.setAttribute("content", on ? "#121212" : "#f3f5f9");
+  if (m) m.setAttribute("content", { dark: "#121212", sepia: "#f5eedc", light: "#f3f5f9" }[t]);
 }
-function toggleDark() {
-  const on = !document.documentElement.classList.contains("dark");
-  try { localStorage.setItem("hsk_dark", on ? "1" : "0"); } catch (e) {}
-  applyDark(on);
+function setTheme(t) {
+  try {
+    localStorage.setItem("hsk_dark", t === "dark" ? "1" : "0");
+    localStorage.setItem("hsk_sepia", t === "sepia" ? "1" : "0");
+  } catch (e) {}
+  applyTheme(t);
 }
-applyDark(document.documentElement.classList.contains("dark"));
+applyTheme(document.documentElement.classList.contains("dark") ? "dark" : document.documentElement.classList.contains("sepia") ? "sepia" : "light");
 </script>
 </body>
 </html>
