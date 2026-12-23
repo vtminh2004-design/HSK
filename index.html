@@ -750,7 +750,9 @@ html.dark .ui-dlg-no{background:#334155;color:#e2e8f0}
           </div>
         </div>
         <input type="text" class="answer-box" id="h4tInput" placeholder="Gõ chữ Hán vào đây bằng bàn phím tiếng Trung..." autocomplete="off">
+        <input type="text" class="answer-box" id="h4tViInput" placeholder="Gõ nghĩa tiếng Việt vào đây..." aria-label="Nghĩa tiếng Việt" autocomplete="off" lang="vi" style="margin-top:10px">
         <div id="h4tFb"></div>
+        <div id="h4tViFb"></div>
         <div class="controls">
           <button class="secondary" onclick="h4tClear()">🗑 Xóa gõ lại</button>
           <button class="secondary" id="h4tSkipBtn" onclick="h4tNext()">⏭ Bỏ qua</button>
@@ -9140,6 +9142,29 @@ h4fMenu();
 const h4t = { bai: "", deck: [], i: 0, score: 0, done: false, hide: false };
 const h4tEl = id => document.getElementById(id);
 const h4tNorm = s => s.replace(/[\s.,!?;:…。，、！？；：·（）()]/g, "");
+// So nghĩa tiếng Việt: bỏ qua hoa/thường, dấu câu và cách đặt dấu (hoà = hòa)
+const h4tViNorm = s => s.toLowerCase().normalize("NFD").replace(/[.,!?;:…"'“”()\-\/]/g, " ").split(/\s+/).filter(Boolean)
+  .map(t => t.replace(/[\u0300\u0301\u0303\u0309\u0323]/g, "") + (t.match(/[\u0300\u0301\u0303\u0309\u0323]/g) || []).join("")).join(" ");
+function h4tViOk(val, vi) {
+  const parts = [vi, vi.replace(/\([^)]*\)/g, "")];
+  parts.push(...parts[1].split(/[,;\/]/));
+  const v = h4tViNorm(val);
+  return !!v && parts.some(p => h4tViNorm(p) === v);
+}
+function h4tMeaning() {
+  const w = h4t.deck[h4t.i];
+  h4tEl("h4tFb").querySelector(".h4t-mean").textContent = ": " + w.vi;
+}
+function h4tCheckVi() {
+  const w = h4t.deck[h4t.i], input = h4tEl("h4tViInput"), fb = h4tEl("h4tViFb"), val = input.value.trim();
+  if (h4t.viDone || !val) return;
+  h4t.viDone = true; input.readOnly = true;
+  const ok = h4tViOk(val, w.vi);
+  fb.innerHTML = `<div class="${ok ? "success" : "error"}"></div>`;
+  fb.firstChild.textContent = ok ? "✓ Đúng nghĩa tiếng Việt." : "✗ Chưa khớp. Nghĩa trong bài: " + w.vi;
+  h4tMeaning();
+  h4tEl("h4tCheckBtn").classList.add("hidden");
+}
 function h4tStart(bai) {
   if (bai !== undefined) h4t.bai = bai;
   h4t.deck = shuffleArray(h4Pool(h4t.bai)); h4t.i = 0; h4t.score = 0;
@@ -9150,7 +9175,10 @@ function h4tStart(bai) {
 }
 function h4tRender() {
   const w = h4t.deck[h4t.i], n = h4t.deck.length, input = h4tEl("h4tInput");
-  h4t.done = false;
+  h4t.done = false; h4t.viDone = false;
+  const viInput = h4tEl("h4tViInput");
+  viInput.value = ""; viInput.readOnly = false;
+  h4tEl("h4tViFb").innerHTML = "";
   h4tEl("h4tNum").textContent = `Từ ${h4t.i + 1} / ${n}`;
   h4tEl("h4tBar").style.width = ((h4t.i + 1) / n * 100) + "%";
   h4tEl("h4tScore").textContent = h4t.score;
@@ -9166,9 +9194,14 @@ function h4tRender() {
 }
 function h4tToggleHint() { h4t.hide = !h4t.hide; h4tEl("h4tInfo").classList.toggle("hidden", h4t.hide); }
 function h4tSpeak() { const w = h4t.deck[h4t.i]; if (w) speakSafe(w.hz); }
-function h4tClear() { if (h4t.done) return; const input = h4tEl("h4tInput"); input.value = ""; input.focus(); }
+function h4tClear() {
+  const input = h4tEl("h4tInput"), viInput = h4tEl("h4tViInput");
+  if (!h4t.viDone) viInput.value = "";
+  if (h4t.done) { viInput.focus(); return; }
+  input.value = ""; input.focus();
+}
 function h4tCheck() {
-  if (h4t.done) return;
+  if (h4t.done) { h4tCheckVi(); return; }
   const w = h4t.deck[h4t.i], input = h4tEl("h4tInput"), fb = h4tEl("h4tFb"), val = input.value.trim();
   if (!val) { fb.innerHTML = '<div class="error">Bạn hãy gõ chữ Hán vào ô nhập liệu.</div>'; return; }
   if (h4tNorm(val) !== h4tNorm(w.hz)) {
@@ -9178,11 +9211,13 @@ function h4tCheck() {
   }
   h4t.done = true; h4t.score++; input.readOnly = true;
   h4tEl("h4tScore").textContent = h4t.score;
-  fb.innerHTML = `<div class="success">✓ Chính xác! Bạn đã gõ đúng từ <b>${w.hz}</b>.</div><div class="pinyin">${w.hz} [${w.py}]: ${w.vi} <button class="speak" onclick="h4tSpeak()">🔊 Đọc</button></div>`;
+  fb.innerHTML = `<div class="success">✓ Chính xác! Bạn đã gõ đúng từ <b>${w.hz}</b>.</div><div class="pinyin">${w.hz} [${w.py}]<span class="h4t-mean"></span> <button class="speak" onclick="h4tSpeak()">🔊 Đọc</button></div>`;
   h4tEl("h4tNextBtn").classList.remove("hidden");
   h4tEl("h4tSkipBtn").classList.add("hidden");
-  h4tEl("h4tCheckBtn").classList.add("hidden");
   speakSafe(w.hz);
+  // Đã gõ nghĩa trước thì chấm luôn, chưa gõ thì chuyển sang ô tiếng Việt (chưa lộ đáp án)
+  if (h4tEl("h4tViInput").value.trim()) h4tCheckVi();
+  else h4tEl("h4tViInput").focus();
 }
 function h4tNext() {
   if (h4t.i < h4t.deck.length - 1) { h4t.i++; h4tRender(); return; }
@@ -9199,6 +9234,13 @@ h4tEl("h4tInput").addEventListener("keydown", e => {
   // Bỏ qua phím Enter đang dùng để chọn chữ trong bộ gõ tiếng Trung
   if (e.key !== "Enter" || e.isComposing || e.keyCode === 229 || e.repeat) return;
   if (h4t.done) h4tNext(); else h4tCheck();
+});
+
+h4tEl("h4tViInput").addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.isComposing || e.keyCode === 229 || e.repeat) return;
+  if (!h4t.done) { if (h4tEl("h4tInput").value.trim()) h4tCheck(); else h4tEl("h4tInput").focus(); }
+  else if (!h4t.viDone && e.target.value.trim()) h4tCheckVi();
+  else h4tNext();
 });
 
 const h3nQ = mkQuiz("h3n", H3N_Q, q => ({ tag: "Nhận biết · đọc hiểu", ask: "★ " + q.ask, head: `<div class="lib-ex" style="margin:8px 0;font-size:22px;line-height:2.1">${pyHtml(q.t)}</div>`, opts: [q.ok, q.w1, q.w2], full: q.t, vi: q.vi, rule: q.note }));
