@@ -727,6 +727,38 @@ html.dark .ui-dlg-no{background:#334155;color:#e2e8f0}
       <div class="sub">Chạm vào thẻ để lật. Mặt sau có phiên âm, nghĩa và 2 câu ví dụ dài dùng cả từ khác trong bài.</div>
       <div id="h4fArea"></div>
     </div>
+    <div class="card hidden" id="h4tCard">
+      <button class="toggle-btn back-btn" onclick="h4Back('h4tCard')">← Danh sách chức năng</button>
+      <h1 id="h4tTitle">⌨️ Luyện gõ · HSK 4</h1>
+      <div class="sub">Gõ trực tiếp chữ Hán bằng bàn phím tiếng Trung. Gõ đúng sẽ tự chấm.</div>
+      <div id="h4tDone" class="hidden"></div>
+      <div id="h4tMain" class="typing-box">
+        <div class="top">
+          <div class="badge" id="h4tNum"></div>
+          <div class="badge">⭐ Điểm: <span id="h4tScore">0</span></div>
+        </div>
+        <div class="progress"><div class="bar" id="h4tBar"></div></div>
+        <div class="typing-target-card">
+          <div class="typing-target-hz" id="h4tHz"></div>
+          <div class="typing-info-row" id="h4tInfo">
+            <span class="typing-py" id="h4tPy"></span>
+            <span class="typing-vi" id="h4tVi"></span>
+          </div>
+          <div style="margin-top:12px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+            <button class="voice-big-btn" onclick="h4tSpeak()">🔊 Nghe đọc</button>
+            <button class="toggle-btn" onclick="h4tToggleHint()">👁 Ẩn/Hiện Nghĩa &amp; Pinyin</button>
+          </div>
+        </div>
+        <input type="text" class="answer-box" id="h4tInput" placeholder="Gõ chữ Hán vào đây bằng bàn phím tiếng Trung..." autocomplete="off">
+        <div id="h4tFb"></div>
+        <div class="controls">
+          <button class="secondary" onclick="h4tClear()">🗑 Xóa gõ lại</button>
+          <button class="secondary" id="h4tSkipBtn" onclick="h4tNext()">⏭ Bỏ qua</button>
+          <button class="primary" id="h4tCheckBtn" onclick="h4tCheck()">✓ Kiểm tra</button>
+          <button class="primary hidden" id="h4tNextBtn" onclick="h4tNext()">Từ tiếp theo →</button>
+        </div>
+      </div>
+    </div>
     <div class="card hidden" id="h4wCard">
       <button class="toggle-btn back-btn" onclick="h4Back('h4wCard')">← Danh sách chức năng</button>
       <h1 id="h4wTitle">📚 Trắc nghiệm từ · HSK 4</h1>
@@ -9024,8 +9056,8 @@ function h4Pool(bai) { return H4_WORDS.filter(w => !bai || w.bai === bai); }
 function h4Menu() {
   const el = document.getElementById("h4Lessons"); if (!el) return;
   const ls = h4Lessons();
-  el.innerHTML = ls.map(b => `<button class="ex-item" onclick="h4Lesson('${b}')"><div class="ex-item-no">📚 Bài ${b}</div><div class="ex-item-meta">${h4Pool(b).length} từ · Flash card + Trắc nghiệm</div><div class="ex-item-go">Mở →</div></button>`).join("")
-    + (ls.length > 1 ? `<button class="ex-item" onclick="h4Lesson('')"><div class="ex-item-no">🎯 Tất cả các bài</div><div class="ex-item-meta">${H4_WORDS.length} từ · Flash card + Trắc nghiệm</div><div class="ex-item-go">Mở →</div></button>` : "");
+  el.innerHTML = ls.map(b => `<button class="ex-item" onclick="h4Lesson('${b}')"><div class="ex-item-no">📚 Bài ${b}</div><div class="ex-item-meta">${h4Pool(b).length} từ · Flash card + Trắc nghiệm + Luyện gõ</div><div class="ex-item-go">Mở →</div></button>`).join("")
+    + (ls.length > 1 ? `<button class="ex-item" onclick="h4Lesson('')"><div class="ex-item-no">🎯 Tất cả các bài</div><div class="ex-item-meta">${H4_WORDS.length} từ · Flash card + Trắc nghiệm + Luyện gõ</div><div class="ex-item-go">Mở →</div></button>` : "");
 }
 let h4Hub = null;
 function h4Lesson(b) {
@@ -9033,13 +9065,13 @@ function h4Lesson(b) {
   const n = h4Pool(b).length, name = b ? "Bài " + b : "Tất cả các bài";
   document.getElementById("h4lTitle").textContent = "📚 HSK 4 · " + name;
   document.getElementById("h4lSub").textContent = n + " từ · chọn cách ôn.";
-  document.getElementById("h4lBtns").innerHTML = `<button class="ex-item" onclick="h4Show('h4fCard');h4fStart('${b}')"><div class="ex-item-no">🃏 Flash card</div><div class="ex-item-meta">${n} thẻ · mỗi thẻ có 2 câu ví dụ dài</div></button><button class="ex-item" onclick="h4Show('h4wCard');h4wStart('${b}')"><div class="ex-item-no">📝 Trắc nghiệm từ</div><div class="ex-item-meta">${n * 6} câu: chữ Hán ↔ phiên âm ↔ nghĩa</div></button>`;
+  document.getElementById("h4lBtns").innerHTML = `<button class="ex-item" onclick="h4Show('h4fCard');h4fStart('${b}')"><div class="ex-item-no">🃏 Flash card</div><div class="ex-item-meta">${n} thẻ · mỗi thẻ có 2 câu ví dụ dài</div></button><button class="ex-item" onclick="h4Show('h4wCard');h4wStart('${b}')"><div class="ex-item-no">📝 Trắc nghiệm từ</div><div class="ex-item-meta">${n * 6} câu: chữ Hán ↔ phiên âm ↔ nghĩa</div></button><button class="ex-item" onclick="h4Show('h4tCard');h4tStart('${b}')"><div class="ex-item-no">⌨️ Luyện gõ</div><div class="ex-item-meta">${n} từ · gõ chữ Hán</div></button>`;
   h4Show("h4lCard");
 }
-function h4Show(id) { ["hsk4Menu", "h4lCard", "h4wCard", "h4fCard"].forEach(x => document.getElementById(x).classList.add("hidden")); document.getElementById(id).classList.remove("hidden"); window.scrollTo(0, 0); }
+function h4Show(id) { ["hsk4Menu", "h4lCard", "h4wCard", "h4fCard", "h4tCard"].forEach(x => document.getElementById(x).classList.add("hidden")); document.getElementById(id).classList.remove("hidden"); window.scrollTo(0, 0); }
 function h4Back(id) {
   try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
-  const toHub = (id === "h4wCard" || id === "h4fCard") && h4Hub !== null;
+  const toHub = (id === "h4wCard" || id === "h4fCard" || id === "h4tCard") && h4Hub !== null;
   if (id === "h4lCard") h4Hub = null;
   h4Show(toHub ? "h4lCard" : "hsk4Menu");
 }
@@ -9103,6 +9135,71 @@ function h4fFlip() { h4f.flip = !h4f.flip; h4fRender(); }
 function h4fMove(d) { const n = h4f.deck.length; h4f.i = (h4f.i + d + n) % n; h4f.flip = false; h4fRender(); window.scrollTo(0, 0); }
 function h4fSpeak(k) { const w = h4f.deck[h4f.i], e = (H4_EXMAP[w.hz + "@" + w.bai] || H4_EXMAP[w.hz] || [])[k]; if (e) speakSafe(e[0]); }
 h4fMenu();
+
+/* ===== HSK 4: Luyện gõ theo bài ===== */
+const h4t = { bai: "", deck: [], i: 0, score: 0, done: false, hide: false };
+const h4tEl = id => document.getElementById(id);
+const h4tNorm = s => s.replace(/[\s.,!?;:…。，、！？；：·（）()]/g, "");
+function h4tStart(bai) {
+  if (bai !== undefined) h4t.bai = bai;
+  h4t.deck = shuffleArray(h4Pool(h4t.bai)); h4t.i = 0; h4t.score = 0;
+  h4tEl("h4tTitle").textContent = "⌨️ Luyện gõ · HSK 4" + (h4t.bai ? " · Bài " + h4t.bai : " · Tất cả các bài");
+  h4tEl("h4tDone").classList.add("hidden");
+  h4tEl("h4tMain").classList.remove("hidden");
+  h4tRender();
+}
+function h4tRender() {
+  const w = h4t.deck[h4t.i], n = h4t.deck.length, input = h4tEl("h4tInput");
+  h4t.done = false;
+  h4tEl("h4tNum").textContent = `Từ ${h4t.i + 1} / ${n}`;
+  h4tEl("h4tBar").style.width = ((h4t.i + 1) / n * 100) + "%";
+  h4tEl("h4tScore").textContent = h4t.score;
+  h4tEl("h4tHz").textContent = w.hz;
+  h4tEl("h4tPy").textContent = w.py;
+  h4tEl("h4tVi").textContent = w.vi;
+  h4tEl("h4tInfo").classList.toggle("hidden", h4t.hide);
+  h4tEl("h4tFb").innerHTML = "";
+  h4tEl("h4tNextBtn").classList.add("hidden");
+  h4tEl("h4tSkipBtn").classList.remove("hidden");
+  h4tEl("h4tCheckBtn").classList.remove("hidden");
+  input.value = ""; input.readOnly = false; input.focus();
+}
+function h4tToggleHint() { h4t.hide = !h4t.hide; h4tEl("h4tInfo").classList.toggle("hidden", h4t.hide); }
+function h4tSpeak() { const w = h4t.deck[h4t.i]; if (w) speakSafe(w.hz); }
+function h4tClear() { if (h4t.done) return; const input = h4tEl("h4tInput"); input.value = ""; input.focus(); }
+function h4tCheck() {
+  if (h4t.done) return;
+  const w = h4t.deck[h4t.i], input = h4tEl("h4tInput"), fb = h4tEl("h4tFb"), val = input.value.trim();
+  if (!val) { fb.innerHTML = '<div class="error">Bạn hãy gõ chữ Hán vào ô nhập liệu.</div>'; return; }
+  if (h4tNorm(val) !== h4tNorm(w.hz)) {
+    fb.innerHTML = '<div class="error">✗ Chưa chính xác! Bạn đang nhập: <b></b></div>';
+    fb.querySelector("b").textContent = val;
+    return;
+  }
+  h4t.done = true; h4t.score++; input.readOnly = true;
+  h4tEl("h4tScore").textContent = h4t.score;
+  fb.innerHTML = `<div class="success">✓ Chính xác! Bạn đã gõ đúng từ <b>${w.hz}</b>.</div><div class="pinyin">${w.hz} [${w.py}]: ${w.vi} <button class="speak" onclick="h4tSpeak()">🔊 Đọc</button></div>`;
+  h4tEl("h4tNextBtn").classList.remove("hidden");
+  h4tEl("h4tSkipBtn").classList.add("hidden");
+  h4tEl("h4tCheckBtn").classList.add("hidden");
+  speakSafe(w.hz);
+}
+function h4tNext() {
+  if (h4t.i < h4t.deck.length - 1) { h4t.i++; h4tRender(); return; }
+  h4tEl("h4tMain").classList.add("hidden");
+  const done = h4tEl("h4tDone");
+  done.innerHTML = `<h2>🎉 Hoàn thành: gõ đúng ${h4t.score}/${h4t.deck.length} từ</h2><button class="primary" onclick="h4tStart()">🔁 Luyện lại</button>`;
+  done.classList.remove("hidden");
+}
+h4tEl("h4tInput").addEventListener("input", e => {
+  const w = h4t.deck[h4t.i];
+  if (!h4t.done && w && h4tNorm(e.target.value) === h4tNorm(w.hz)) h4tCheck();
+});
+h4tEl("h4tInput").addEventListener("keydown", e => {
+  // Bỏ qua phím Enter đang dùng để chọn chữ trong bộ gõ tiếng Trung
+  if (e.key !== "Enter" || e.isComposing || e.keyCode === 229 || e.repeat) return;
+  if (h4t.done) h4tNext(); else h4tCheck();
+});
 
 const h3nQ = mkQuiz("h3n", H3N_Q, q => ({ tag: "Nhận biết · đọc hiểu", ask: "★ " + q.ask, head: `<div class="lib-ex" style="margin:8px 0;font-size:22px;line-height:2.1">${pyHtml(q.t)}</div>`, opts: [q.ok, q.w1, q.w2], full: q.t, vi: q.vi, rule: q.note }));
 const h3a = { deck: [], i: 0, score: 0, pool: [], ans: [] };
@@ -9917,7 +10014,7 @@ function uiAlert(msg) { uiDialog(msg, false); }
     if (vis("examPane")) { if (ex.view !== "list") { orig.exBackToList(); return true; } return false; }
     if (vis("hsk1Pane") && vis("studyCard")) { orig.backToMenu(); return true; }
     if (vis("libPane") && vis("libCard")) { orig.libBack(); return true; }
-    if (vis("hsk4Pane")) for (const id of ["h4wCard", "h4fCard", "h4lCard"]) if (vis(id)) { orig.h4Back(id); return true; }
+    if (vis("hsk4Pane")) for (const id of ["h4tCard", "h4wCard", "h4fCard", "h4lCard"]) if (vis(id)) { orig.h4Back(id); return true; }
     if (vis("hsk3Pane")) { for (const id of H3_CARDS) if (vis(id)) { orig.h3Back(id); return true; } }
     if (vis("hsk2Pane")) {
       if (vis("npCard")) { orig.npBack(); return true; }
@@ -9931,7 +10028,7 @@ function uiAlert(msg) { uiDialog(msg, false); }
     if (vis("studyCard")) { orig.backToMenu(); any = true; }
     if (vis("libCard")) { orig.libBack(); any = true; }
     if (vis("npCard")) { orig.npBack(); any = true; }
-    for (const id of ["h4wCard", "h4fCard", "h4lCard"]) if (vis(id)) { orig.h4Back(id); any = true; }
+    for (const id of ["h4tCard", "h4wCard", "h4fCard", "h4lCard"]) if (vis(id)) { orig.h4Back(id); any = true; }
     for (const id of H3_CARDS) if (vis(id)) { orig.h3Back(id); any = true; }
     if (vis("oralCard")) { orig.oralBack(); any = true; }
     for (const id of ["sanCard", "fillCard", "matCard", "trnCard", "bjCard", "antCard", "ddCard", "h2rvCard", "dlg2Card", "h2nCard", "h2wCard"]) if (vis(id)) { orig.stBack(id); any = true; }
