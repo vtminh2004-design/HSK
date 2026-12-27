@@ -774,6 +774,12 @@ html.dark .ui-dlg-no{background:#334155;color:#e2e8f0}
         </div>
       </div>
     </div>
+    <div class="card hidden" id="h4dCard">
+      <button class="toggle-btn back-btn" onclick="h4Back('h4dCard')">← Danh sách chức năng</button>
+      <h1 id="h4dTitle">✍️ Điền từ · HSK 4</h1>
+      <div class="sub">Đọc tiếng Việt, gõ câu tiếng Trung rồi nhấn Enter. Câu dùng từ của bài này và các bài trước.</div>
+      <div id="h4dArea"></div>
+    </div>
     <div class="card hidden" id="h4wCard">
       <button class="toggle-btn back-btn" onclick="h4Back('h4wCard')">← Danh sách chức năng</button>
       <h1 id="h4wTitle">📚 Trắc nghiệm từ · HSK 4</h1>
@@ -9071,8 +9077,8 @@ function h4Pool(bai) { return H4_WORDS.filter(w => !bai || w.bai === bai); }
 function h4Menu() {
   const el = document.getElementById("h4Lessons"); if (!el) return;
   const ls = h4Lessons();
-  el.innerHTML = ls.map(b => `<button class="ex-item" onclick="h4Lesson('${b}')"><div class="ex-item-no">📚 Bài ${b}</div><div class="ex-item-meta">${h4Pool(b).length} từ · Flash card + Trắc nghiệm + Luyện gõ</div><div class="ex-item-go">Mở →</div></button>`).join("")
-    + (ls.length > 1 ? `<button class="ex-item" onclick="h4Lesson('')"><div class="ex-item-no">🎯 Tất cả các bài</div><div class="ex-item-meta">${H4_WORDS.length} từ · Flash card + Trắc nghiệm + Luyện gõ</div><div class="ex-item-go">Mở →</div></button>` : "");
+  el.innerHTML = ls.map(b => `<button class="ex-item" onclick="h4Lesson('${b}')"><div class="ex-item-no">📚 Bài ${b}</div><div class="ex-item-meta">${h4Pool(b).length} từ · Điền từ + Flash card + Trắc nghiệm + Luyện gõ</div><div class="ex-item-go">Mở →</div></button>`).join("")
+    + (ls.length > 1 ? `<button class="ex-item" onclick="h4Lesson('')"><div class="ex-item-no">🎯 Tất cả các bài</div><div class="ex-item-meta">${H4_WORDS.length} từ · Điền từ + Flash card + Trắc nghiệm + Luyện gõ</div><div class="ex-item-go">Mở →</div></button>` : "");
 }
 let h4Hub = null;
 function h4Lesson(b) {
@@ -9080,13 +9086,13 @@ function h4Lesson(b) {
   const n = h4Pool(b).length, name = b ? "Bài " + b : "Tất cả các bài";
   document.getElementById("h4lTitle").textContent = "📚 HSK 4 · " + name;
   document.getElementById("h4lSub").textContent = n + " từ · chọn cách ôn.";
-  document.getElementById("h4lBtns").innerHTML = `<button class="ex-item" onclick="h4Show('h4fCard');h4fStart('${b}')"><div class="ex-item-no">🃏 Flash card</div><div class="ex-item-meta">${n} thẻ · mỗi thẻ có 2 câu ví dụ dài</div></button><button class="ex-item" onclick="h4Show('h4wCard');h4wStart('${b}')"><div class="ex-item-no">📝 Trắc nghiệm từ</div><div class="ex-item-meta">${n * 6} câu: chữ Hán ↔ phiên âm ↔ nghĩa</div></button><button class="ex-item" onclick="h4Show('h4tCard');h4tStart('${b}')"><div class="ex-item-no">⌨️ Luyện gõ</div><div class="ex-item-meta">${n} từ · gõ chữ Hán</div></button>`;
+  document.getElementById("h4lBtns").innerHTML = `<button class="ex-item" onclick="h4Show('h4dCard');h4dStart('${b}')"><div class="ex-item-no">✍️ Điền từ</div><div class="ex-item-meta">${h4dPool(b).length} câu · gõ tiếng Trung theo nghĩa</div></button><button class="ex-item" onclick="h4Show('h4fCard');h4fStart('${b}')"><div class="ex-item-no">🃏 Flash card</div><div class="ex-item-meta">${n} thẻ · mỗi thẻ có 2 câu ví dụ dài</div></button><button class="ex-item" onclick="h4Show('h4wCard');h4wStart('${b}')"><div class="ex-item-no">📝 Trắc nghiệm từ</div><div class="ex-item-meta">${n * 6} câu: chữ Hán ↔ phiên âm ↔ nghĩa</div></button><button class="ex-item" onclick="h4Show('h4tCard');h4tStart('${b}')"><div class="ex-item-no">⌨️ Luyện gõ</div><div class="ex-item-meta">${n} từ · gõ chữ Hán</div></button>`;
   h4Show("h4lCard");
 }
-function h4Show(id) { ["hsk4Menu", "h4lCard", "h4wCard", "h4fCard", "h4tCard"].forEach(x => document.getElementById(x).classList.add("hidden")); document.getElementById(id).classList.remove("hidden"); window.scrollTo(0, 0); }
+function h4Show(id) { ["hsk4Menu", "h4lCard", "h4dCard", "h4wCard", "h4fCard", "h4tCard"].forEach(x => document.getElementById(x).classList.add("hidden")); document.getElementById(id).classList.remove("hidden"); window.scrollTo(0, 0); }
 function h4Back(id) {
   try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
-  const toHub = (id === "h4wCard" || id === "h4fCard" || id === "h4tCard") && h4Hub !== null;
+  const toHub = (id === "h4dCard" || id === "h4wCard" || id === "h4fCard" || id === "h4tCard") && h4Hub !== null;
   if (id === "h4lCard") h4Hub = null;
   h4Show(toHub ? "h4lCard" : "hsk4Menu");
 }
@@ -9118,6 +9124,462 @@ function h4wStart(bai) {
 h4wQ.start = () => h4wStart();
 Object.entries({"了解":"liǎojiě","原来":"yuánlái","完成":"wánchéng","方法":"fāngfǎ","提高":"tígāo","提醒":"tíxǐng","不然":"bùrán","年轻":"niánqīng","关心":"guānxīn","只关心":"zhǐ guānxīn","认为":"rènwéi","主要":"zhǔyào","关于":"guānyú","幸好":"xìnghǎo","满意":"mǎnyì","附近":"fùjìn","明白":"míngbai","广告":"guǎnggào","准确":"zhǔnquè","录":"lù"}).forEach(([k, v]) => { if (!PYD[k]) PYD[k] = v; });
 Object.entries({"哈尔滨":"hāěrbīn","尔":"ěr","滨":"bīn","冻":"dòng","类":"lèi","摘":"zhāi","距":"jù","相距":"xiāngjù","较":"jiào","倡":"chàng","提倡":"tíchàng","性":"xìng","一次性":"yícìxìng","邀":"yāo","邀请":"yāoqǐng","底":"dǐ","月底":"yuèdǐ","扔":"rēng","活":"huó","可惜":"kěxī","惜":"xī","相处":"xiāngchǔ","处":"chǔ","夫妻":"fūqī","此示":"cǐ shì","表示":"biǎoshì","此":"cǐ","经":"jīng","生活":"shēnghuó","婚姻":"hūnyīn","姻":"yīn","阶段":"jiēduàn","段":"duàn","呀":"ya","与":"yǔ","听":"tīng","实在":"shízài","吸引":"xīyǐn","并":"bìng"}).forEach(([k, v]) => { if (!PYD[k]) PYD[k] = v; });
+/* ===== HSK 4: Điền từ (nhìn tiếng Việt, gõ tiếng Trung) ===== */
+const H4_DIEN = {
+"1": `Xin visa du học|申请留学签证
+Nhận được giấy thông báo nhập học|收到入学通知/收到入学通知书
+Mang theo giấy tờ và hồ sơ|带好证件和材料
+Thẻ sinh viên đại học|大学学生证
+Bất kì ai cũng có thể xin|任何人都可以申请
+Ăn cơm ở nhà ăn|在食堂吃饭
+Một ngọn núi|一座山
+Giành được học bổng|获得奖学金
+Thể hiện của anh ấy rất tốt|他的表现很好
+Nếu bạn có thời gian|要是你有时间
+Giảm bớt áp lực kinh tế|减轻经济压力
+Cùng nhau cố gắng|一起加油
+Cùng với sự phát triển kinh tế|随着经济的发展/随着经济发展
+Chuyên ngành đại học của tôi|我的本科专业
+Khoá học thạc sĩ|硕士课程
+Học viên cao học thương mại quốc tế|国际贸易研究生/国际贸易专业研究生
+Nghiên cứu sinh tiến sĩ đang làm nghiên cứu|博士研究生在做研究
+Tham gia hoạt động giao lưu|参加交流活动
+Thông qua giao lưu để thích ứng|通过交流来适应
+Tương lai tôi muốn làm giáo viên|我将来想当教师
+Trở thành một nhà giáo dục|成为一名教育家/成为一个教育家
+Kiến thức về phương diện này|这方面的知识
+Một phương diện khác|另一方面/另一个方面
+Đại sứ quán thông báo cho tôi|大使馆通知我
+Chuẩn bị hồ sơ xin học bổng|准备申请奖学金的材料
+Xin đem theo giấy tờ của bạn|请带上你的证件
+Bất kì vấn đề gì|任何问题
+Nhà ăn của trường rất lớn|学校的食堂很大
+Chúng tôi đi leo ngọn núi kia|我们去爬那座山
+Anh ấy xin được học bổng rồi|他申请到奖学金了
+Nếu trời mưa thì đừng đi|要是下雨就别去了/要是下雨就不要去了
+Vận động giúp giảm áp lực|运动可以减轻压力
+Áp lực học tập rất lớn|学习压力很大
+Cố gắng lên, bạn làm được|加油，你可以的
+Chọn khoá học và chuyên ngành|选课程和专业
+Cô ấy đang học thạc sĩ|她在读硕士
+Anh ấy là một tiến sĩ|他是一位博士/他是一个博士
+Nghiên cứu vấn đề giáo dục|研究教育问题
+Thích ứng với cuộc sống đại học|适应大学生活
+Giao lưu quốc tế|国际交流`,
+"2": `Chủ nhà cho thuê nhà|房东出租房子
+Tiền thuê nhà hơi đắt|房租有点儿贵/房租有点贵
+Dọn dẹp phòng khách|收拾客厅
+Tôi muốn thuê một căn nhà|我想租一套房子/我想租一个房子
+Ừ, phòng này rất sáng|嗯，这个房间很亮
+Tôi tốt nghiệp rồi mà|我就是毕业了/我毕业了
+Trồng hoa xung quanh nhà|在房子周围种花
+Tiền thuê rẻ, nhưng hơi xa|房租便宜，不过有点儿远/房租便宜，不过有点远
+E rằng không kịp nhận học bổng|恐怕得不到奖学金了
+Xung quanh nhà ăn rất náo nhiệt|食堂周围很热闹
+Sắp dọn vào ở|快要入住了
+Ngày nào cũng viết nhật kí|每天都写日记
+Chúc việc xin visa thuận lợi|祝申请签证顺利
+Nhà bếp sáng và sạch|厨房又亮又干净
+Một cái tivi|一台电视
+Ngày thường tôi ăn ở nhà ăn|平常我在食堂吃饭
+Về cơ bản đã dọn xong|基本上收拾好了
+Cả căn nhà|整个房子/整个房间
+Một chiếc khăn mặt mới|一条新毛巾
+Cho tôi một lời khuyên|给我一个建议
+Tra thông tin cho thuê nhà|查看出租信息
+Tìm tài liệu nghiên cứu|查找研究材料
+Tiếp đó gửi giấy thông báo|接着发通知
+Vừa đi học đồng thời vừa đi làm|上学的同时工作
+Vị trí và giá cả đều lí tưởng|位置和价格都很理想
+Do lương không cao|由于工资不高
+Tôi nghe hiểu và nhớ được rồi|我听懂并记住了
+Rất có cảm giác an toàn|很有安全感
+Chủ nhà đang dọn dẹp nhà bếp|房东在收拾厨房
+Mỗi tháng nộp tiền thuê nhà|每个月交房租
+Tôi muốn cho thuê phòng này|我想出租这个房间
+Sau khi tốt nghiệp muốn làm giáo viên|毕业以后想当教师
+Nhà ăn ngày thường rất náo nhiệt|食堂平常很热闹
+Phòng khách vừa to vừa sáng|客厅又大又亮
+Giá cả xung quanh đây không rẻ|这周围的价格不便宜
+Vị trí của trường đại học|大学的位置
+Lương của anh ấy rất lí tưởng|他的工资很理想
+Cho tôi xem thông tin chuyên ngành|让我看看专业信息
+Nhà ăn mở cửa rồi, nhưng tôi không đói|食堂开门了，不过我不饿
+Chúc bạn thi thuận lợi|祝你考试顺利`,
+"3": `Đến ngã tư thì rẽ phải|到十字路口向右转
+Đi thẳng đến điểm đến|直接去目的地
+Vừa hay tôi quen chủ nhà|正好我熟悉房东
+Đang tiến hành tải xuống|正在进行下载
+Dùng phần mềm để thanh toán|用软件支付/用软件结账
+Không chỉ rẻ mà còn tiện|不仅便宜，而且方便
+Quét mã QR để thanh toán|扫码结账/扫码支付
+Đặt vé khi mua sắm|购物时订票
+Gửi chuyển phát nhanh|寄快递
+Tôi không mang tiền mặt|我没带现金
+Hàng mua trên mạng đến rồi|网购的货到了
+Giấy tờ, hồ sơ, v.v.|证件、材料等
+Thậm chí thay đổi cuộc sống|甚至改变生活
+Đừng dùng ngón tay chỉ lung tung|不要用手指乱指
+Việc này ai quản?|这件事谁管？
+Cung cấp thẻ căn cước|提供身份证
+Thông tin cá nhân|个人信息
+Có thể bảo vệ được hay không|能否保护
+Thế là anh ấy đổi mật khẩu|于是他改变了密码
+Đừng tuỳ tiện quét mã|不要随便扫码
+Kĩ thuật mạng|网络技术
+Thủ đoạn phạm pháp luật|违反法律的手段
+Bảo đảm an toàn|保证安全
+Trên mạng cũng đặt được vé|网上也能订票
+Ngã tư phía trước|前面的十字路口
+Rẽ trái ở ngã tư|在十字路口向左转/在十字路口左转
+Liên hệ trực tiếp với chủ nhà|直接给房东打电话
+Tôi không quen xung quanh đây|我对这周围不熟悉
+Anh ấy đang dọn dẹp phòng|他正在收拾房间
+Tải phần mềm này xuống|下载这个软件
+Trả tiền thuê nhà trên mạng|网上支付房租
+Mua sắm trên mạng rất tiện|网上购物很方便
+Đặt một phòng|订一个房间
+Gửi hồ sơ cho trường|给学校寄材料
+Mua hàng qua mạng rất rẻ|网购很便宜
+Mật khẩu của tôi là gì?|我的密码是什么？
+Bảo vệ thông tin cá nhân|保护个人信息
+Pháp luật bảo vệ chủ nhà|法律保护房东
+Nhà trường cung cấp học bổng|学校提供奖学金
+Kĩ thuật thay đổi cuộc sống|技术改变生活`,
+"4": `Ồ, xe dừng rồi|啊，车停了
+Nộp tiền thuê nhà và các khoản phí|交房租和费用
+Tín hiệu mạng không tốt|网络信号不好
+Cảm ơn bạn đã liên hệ với tôi|感谢你联系我
+Phương thức liên hệ|联系方式
+Đừng khách sáo|别客气/不要客气/不客气
+Còn lại một ít thức ăn|剩下一些食物
+Xách một cái túi nặng|提着一个很重的袋子/提一个很重的袋子
+Coi như xong, lần sau hẵng nói|算了，下次再说
+Giúp đỡ lẫn nhau giữa bạn học|同学之间互相帮助
+Làm phiền bạn rồi, vất vả quá|辛苦你了
+Khoảng cách đi lại không xa|出行距离不远
+Thường thường vừa rẻ vừa tiện|往往既便宜又方便
+Sạc điện cho xe điện|给电动车充电
+Tốc độ rất nhanh|速度很快
+Xe điện rất thịnh hành|电动车很流行
+Tiết kiệm sức lại tiết kiệm tiền|省力气又省钱
+Hành khách mua vé|乘客购买车票
+Bữa sáng miễn phí|免费早餐
+Bây giờ đi vẫn kịp|现在去还来得及
+Tiện thể mua ít hoa tươi|顺便买点鲜花/顺便买些鲜花/顺便买一些鲜花
+Tâm trạng càng vui vẻ|心情更加愉快
+Xin dừng ở đây|请在这儿停一下/请在这里停一下
+Nộp đơn xin|交申请
+Phí chuyển phát nhanh|快递费
+Điện thoại không có tín hiệu|手机没有信号
+Cảm ơn chủ nhà đã giúp đỡ|感谢房东的帮助
+Thay đổi cách thanh toán|改变支付方式
+Chỉ còn lại một ngày|只剩下一天了/只剩一天了
+Cái túi này không nặng|这个袋子不重
+Hơn nữa giá cũng không rẻ|再说价格也不便宜
+Vất vả quá, nghỉ một chút đi|辛苦了，休息一下吧
+Giữ khoảng cách|保持距离
+Mua hàng trên mạng rất thịnh hành|网购很流行
+Đi xe điện đến trường|骑电动车去学校
+Sạc điện miễn phí|免费充电
+Mua thức ăn|购买食物
+Tôi quên mua bữa sáng rồi|我忘了买早餐了/我忘记买早餐了
+Không kịp ăn bữa sáng|来不及吃早餐
+Tâm trạng của hành khách|乘客的心情`,
+"5": `Ít nhất phải nấu mười phút|至少要煮十分钟
+Chuyên đi ăn món Trung Quốc|专门去吃中餐
+Món này nhiều dầu quá|这道菜油太多了
+Cơm chín rồi|饭熟了/米饭熟了
+Rót cho khách một cốc trà|给客人倒一杯茶
+Ớt này cay quá|这个辣椒太辣了
+Bạn có dám ăn cá nấu cay không?|你敢吃水煮鱼吗？
+Bụng tôi đói rồi|我肚子饿了
+Thứ tự giống nhau|顺序相同/顺序是相同的
+Đủ rồi|够了
+Tiền mặt không đủ|现金不够
+Đạt được yêu cầu|达到要求
+Tụ họp ăn bữa trưa|聚在一起吃午餐
+Canh nguội rồi|汤凉了
+Vừa chua vừa mặn|又酸又咸
+Mỗi người tự trả tiền|各付各的
+Tuỳ ý một chút, đừng khách sáo|随意一点，别客气/随便一点，别客气
+Buổi tụ họp ăn uống chính thức|正式的聚餐
+Người bình thường|普通人
+Coi trọng việc sắp xếp chỗ ngồi|重视座位安排
+Sắp xếp theo tuổi|按照年龄安排
+Ngồi đối diện chủ nhà|面对主人坐
+Đợi đến khi khách đến đông đủ|等客人到齐
+Tôn trọng lẫn nhau|互相尊重
+Đợi ít nhất nửa tiếng|至少等半个小时/至少等半小时
+Trứng gà luộc chín rồi|鸡蛋煮熟了
+Đừng cho quá nhiều dầu|别放太多油/不要放太多油
+Rót một ít dầu|倒一点儿油/倒一点油
+Tôi không dám ăn ớt|我不敢吃辣椒
+Cá nấu dầu cay rất cay|水煮鱼很辣
+Đau bụng rồi|肚子疼了
+Món ăn hơi mặn|菜有点儿咸/菜有点咸
+Món này nguội rồi|这道菜凉了
+Uống một bát canh|喝一碗汤
+Nhà ăn cung cấp bữa trưa|食堂提供午餐
+Hôm nay tôi trả tiền|今天我付钱/今天我付
+Chỗ ngồi không đủ|座位不够
+Chủ nhà rất khách sáo|主人很客气
+Tuổi không giống nhau|年龄不相同/年龄不同
+Đối diện với áp lực|面对压力`,
+"6": `Anh ấy ho dữ dội|他咳嗽得很厉害/他咳得很厉害
+Bệnh rất nghiêm trọng|病得很严重
+Mau đi cùng anh ấy đến bệnh viện|赶快陪他去医院
+Y tá làm phiên dịch cho tôi|护士给我翻译
+Giới tính và quốc tịch trên biểu mẫu|表上的性别和国籍
+Địa chỉ gia đình|家庭地址
+Xếp hàng lấy số ở đại sảnh|在大厅排队挂号
+Thỉnh thoảng ra mồ hôi khắp người|偶尔出一身汗
+Kết quả kiểm tra|检查结果
+Tính quan trọng|重要性
+Hạ nhiệt độ cơ thể|降体温
+Không chỉ uống thuốc còn phải tiêm|不光要吃药，还要打针
+Uống thuốc đúng giờ rất hiệu quả|按时吃药很有效
+Sau khi tỉnh dậy cảm thấy khó chịu|醒了以后感觉很难受
+Chỗ ngồi hơi thấp|座位有点低/座位有点儿低
+Điện thoại không liên lạc được|电话打不通
+Quá trình điều trị|治疗过程
+Một bộ phim|一部电影
+Tình hình thu phí|收费情况
+Đi ngủ sớm để hôm sau có tinh thần|早点睡，第二天好有精神
+Bước đầu tiên là lấy số|第一步是挂号
+Tôi ho rồi|我咳嗽了
+Cảm cúm rất dữ|感冒很厉害
+Tình hình nghiêm trọng|情况严重
+Gọi điện cho y tá ngay|赶快给护士打电话
+Tôi đi xếp hàng cùng bạn|我陪你去排队
+Làm phiên dịch viên|当翻译
+Điền biểu mẫu này|填这张表/填一下这张表
+Cung cấp địa chỉ và số điện thoại|提供地址和电话号码
+Đại sảnh bệnh viện|医院大厅
+Thỉnh thoảng ăn cay|偶尔吃辣的
+Khắp người khó chịu|全身难受
+Có kết quả rồi|有结果了/结果出来了
+Nhiệt độ cơ thể đã hạ|体温降了/体温下降了
+Đừng chỉ ăn thịt|别光吃肉/不要光吃肉
+Đến đúng giờ|按时到达
+Anh ấy tỉnh rồi|他醒了
+Cảm thấy rất tốt|感觉很好
+Phương pháp điều trị này rất hiệu quả|这种治疗方法很有效
+Chi phí thấp|费用低`,
+"7": `Làm phiền một chút|打扰一下
+Điều tra thị trường|市场调查
+Sửa nội dung kế hoạch|改计划内容
+Cẩn thận tỉ mỉ với khách hàng|对客户很细心
+Ý kiến thật sự của anh ấy|他真正的想法
+Hoàn thành nhiệm vụ kịp thời|及时完成任务
+Kinh nghiệm đi công tác|出差经验
+Phỏng vấn khách hàng|采访客户
+Cách nhìn về sản phẩm|对产品的看法
+Thông báo trước|提前通知
+Họp trước nửa tiếng|提前半个小时开会/提前半小时开会
+Để tiện liên hệ|便于联系
+Đã đến rồi thì cùng bàn đi|既然来了，就一起谈吧
+Bàn một vụ làm ăn|谈一笔生意
+Gặp khó khăn|遇到困难
+Ưu điểm và khuyết điểm|优点和缺点
+Hiệu quả thực tế|实际效果
+Một công việc (dùng lượng từ "phần")|一份工作
+Tích lũy kinh nghiệm xã hội|积累社会经验
+Làm cho khách hàng hài lòng|使客户满意
+Bước vào xã hội|进入社会
+Nền tảng quản lí|管理基础
+Nâng cao năng lực từ nay về sau|今后提高能力
+Ngay lập tức hiểu ngay điểm này|一下就明白了这一点
+Xin lỗi đã làm phiền bạn|不好意思，打扰你了
+Kế hoạch của thị trường quốc tế|国际市场计划
+Kết quả điều tra|调查结果
+Sửa mật khẩu|改密码
+Y tá rất tỉ mỉ|护士很细心
+Khách hàng đang xếp hàng|客户正在排队
+Tôi có một ý tưởng|我有一个想法
+Nhiệm vụ rất nặng|任务很重
+Anh ấy đi công tác rồi|他出差了
+Sản phẩm mới rất thịnh hành|新产品很流行
+Nộp hồ sơ trước hạn|提前交材料
+Đã ốm thì nghỉ ngơi đi|既然病了，就休息吧
+Việc làm ăn khó khăn|生意很难做
+Một khoản tiền|一笔钱
+Khuyết điểm của kế hoạch này|这个计划的缺点
+Năng lực quản lí|管理能力`,
+"8": `Đừng hồi hộp, thư giãn đi|别紧张，放松一下/不要紧张，放松一下
+Ơ, sao lại là bạn|呀，怎么是你
+Bất kể thế nào cũng phải đi|不管怎么样都要去
+Đi chơi ở ngoại ô là ý kiến hay|去郊区游玩是个好主意
+Đi ra ngoài nhớ đội mũ|外出记得戴帽子
+Dự án này phải làm thêm giờ|这个项目要加班
+Đừng thức đêm, nếu không sẽ ốm|不要熬夜，否则会生病/别熬夜，否则会生病
+Mất việc làm|失去工作
+Đáng để tham quan|值得参观
+Sau khi tạm dừng|暂停之后
+Phong cảnh thiên nhiên xinh đẹp|美丽的大自然风景
+So với hôm qua, hiệu suất giảm xuống|与昨天相比，效率下降了
+Vì thế tôi nhắc anh ấy|因此我提醒他
+Cảnh sắc của thủ đô|首都的景色
+Giao thông khu nội thành|市区交通
+Cảnh đẹp trước mắt|眼前的美景
+Đi xe đến điểm du lịch|乘车去景点/乘坐汽车去景点
+Đi tàu điện ngầm rất tiện|乘坐地铁十分方便/乘坐地铁很方便
+Thực tế là Vạn Lý Trường Thành rất dài|实际上长城很长
+Tham quan Cố Cung|参观故宫
+Trước khi thi rất hồi hộp|考试以前很紧张
+Nghe nhạc để thư giãn|听音乐放松一下
+Bất kể bận thế nào cũng phải ăn sáng|不管多忙都要吃早餐
+Nhà tôi ở ngoại ô|我家在郊区
+Đi ra ngoài chơi|出去游玩
+Tôi có một ý hay|我有个好主意
+Cái mũ này rất đẹp|这顶帽子很漂亮/这个帽子很漂亮
+Hôm nay lại phải tăng ca|今天又要加班
+Thức đêm làm dự án|熬夜做项目
+Mất khách hàng|失去客户
+Việc này đáng để nghiên cứu|这件事值得研究
+Tạm dừng một chút|暂停一下
+Một tuần sau đó|一个星期之后/一周之后
+Hiệu suất làm việc rất cao|工作效率很高
+Gọi điện nhắc tôi|打电话提醒我
+So với trước đây|与以前相比
+Thiên nhiên rất đẹp|大自然很美丽
+Thủ đô của Trung Quốc|中国的首都
+Giao thông rất thuận tiện|交通十分便利/交通很方便
+Đi xe điện đến nội thành|骑电动车去市区`,
+"9": `Chúc bạn hạnh phúc|祝你幸福
+Sô-cô-la làm cô ấy xúc động|巧克力让她很感动
+Vừa lãng mạn vừa hài hước|又浪漫又幽默
+Kiên nhẫn thu hút khách hàng|耐心地吸引客户
+Bỏ lỡ cơ hội lúc đó|错过当时的机会
+Anh ấy thật may mắn|他很幸运
+Mặc dù tính cách khác nhau|尽管性格不同
+Trách nhiệm chung|共同的责任
+Hiểu và ủng hộ lẫn nhau|相互理解和支持/互相理解和支持
+Ấn tượng rất sâu|印象很深
+Anh ấy thật thà lại cởi mở|他又实在又阳光
+Tích cực và có trách nhiệm|积极负责
+Từ đó nảy sinh tình yêu|从此产生了爱情
+Tình bạn giữa chúng ta|我们之间的友情
+Cuộc đời tốt đẹp và đặc sắc|美好精彩的人生
+Vun đắp tình cảm|经营感情
+Cảm nhận của đối phương|对方的感受
+Đặc biệt là những ngày này|尤其是这些日子
+Tôi trước giờ chưa từng quên việc này|我从来没忘记此事/我从来没有忘记此事
+Ăn sô-cô-la|吃巧克力
+Câu chuyện này rất cảm động|这个故事很感动人/这个故事很感人
+Anh ấy rất lãng mạn|他很浪漫
+Giáo viên rất hài hước|老师很幽默
+Kiên nhẫn giải thích|耐心解释
+Phong cảnh thu hút tôi|风景吸引了我
+Lúc đó tôi không biết|当时我不知道
+Đừng bỏ lỡ|不要错过/别错过
+Cuộc sống hạnh phúc|幸福的生活
+Tính cách của anh ấy rất tốt|他的性格很好
+Đây là trách nhiệm của tôi|这是我的责任
+Cảm ơn sự ủng hộ của bạn|感谢你的支持
+Ấn tượng đầu tiên|第一印象
+Anh ấy làm việc rất có trách nhiệm|他工作很负责
+Thái độ tích cực|积极的态度
+Giữa bạn bè|朋友之间
+Vun đắp tình bạn|经营友情
+Hiểu cảm nhận của người khác|理解别人的感受
+Cuộc đời đặc sắc|精彩的人生
+Tôi trước giờ chưa đến Vạn Lý Trường Thành|我从来没去过长城
+Anh ấy đặc biệt thích leo núi|他尤其喜欢爬山`,
+"10": `Chàng trai này từ đó về sau rất hối hận|这个小伙子从此很后悔
+Nhiệt độ không khí âm mười độ|气温零下十度
+Lạnh cóng không chịu được|冻得受不了
+Đúng vậy, nhiệt độ rất thấp|就是，温度很低
+Sự khác biệt rất lớn|差别很大
+Áo quần dày và ấm|衣服又厚又暖和
+Nghỉ đông đi chơi|寒假去游玩
+Thấp hơn không độ C|低于零摄氏度
+Tổ chức các loại hoạt động|举办各种活动
+Thực vật cách đây mười ki-lô-mét|十公里外的植物
+Khí hậu ấm áp, ngoài ra phong cảnh đẹp|气候暖和，此外风景很美
+Phương ngữ khá khó, còn tiếng phổ thông dễ|方言较难，而普通话很容易
+Sử dụng tiếng phổ thông|使用普通话
+Gây ra hiểu lầm|引起误会
+Bạn thân mến|亲爱的朋友
+Một lần nữa triển khai hoạt động bảo vệ môi trường|再次开展环保活动
+Đi lại xanh|绿色出行
+Từ chối lãng phí, tiết kiệm tài nguyên|拒绝浪费，节约资源
+Ăn sạch cơm|把饭吃光
+Phân loại rác sinh hoạt hằng ngày|日常垃圾分类
+Chàng trai này rất cao|这个小伙子很高
+Hôm nay nhiệt độ là hai mươi độ|今天气温二十度
+Bên ngoài lạnh quá|外面冻死了/外面太冷了
+Bây giờ hối hận cũng không kịp|现在后悔也来不及了
+Nhiệt độ trong phòng|房间里的温度
+Văn hoá khác biệt|文化差别
+Quyển sách này rất dày|这本书很厚
+Kỳ nghỉ đông bạn định làm gì?|寒假你打算做什么？
+Hôm nay rất ấm áp|今天很暖和
+Trường tổ chức hoạt động giao lưu|学校举办交流活动
+Các loại thực vật|各种植物
+Cách đây còn năm ki-lô-mét|离这儿还有五公里/离这里还有五公里
+Khí hậu nơi đây rất tốt|这里的气候很好
+Anh ấy nói phương ngữ|他说方言
+Tiếng phổ thông của bạn rất chuẩn|你的普通话很标准
+Hôm nay khá lạnh|今天较冷/今天比较冷
+Cách sử dụng|使用方法
+Một lần nữa cảm ơn bạn|再次感谢你
+Từ chối túi ni lông|拒绝塑料袋
+Tiết kiệm nước|节约用水`
+};
+const h4d = { bai: "", deck: [], i: 0, score: 0, state: 0, hint: 0, wrong: [] };
+function h4dPool(bai) {
+  return Object.keys(H4_DIEN).filter(b => !bai || b === bai).flatMap(b => H4_DIEN[b].split("\n").map(l => { const [vi, zh] = l.split("|"); return { vi, zh: zh.split("/"), bai: b }; }));
+}
+// Bỏ dấu câu, khoảng trắng; "他/她/它" và "你/您" coi như nhau vì tiếng Việt không phân biệt
+const h4dNorm = s => s.replace(/[\s.,!?;:…。，、！？；：·（）()"“”]/g, "").replace(/[她它]/g, "他").replace(/您/g, "你");
+function h4dStart(bai, list) {
+  if (bai !== undefined && bai !== null) h4d.bai = bai;
+  h4d.deck = shuffleArray(list || h4dPool(h4d.bai)); h4d.i = 0; h4d.score = 0; h4d.wrong = [];
+  document.getElementById("h4dTitle").textContent = "✍️ Điền từ · HSK 4" + (h4d.bai ? " · Bài " + h4d.bai : " · Tất cả các bài");
+  h4dRender();
+}
+function h4dRender() {
+  const q = h4d.deck[h4d.i], n = h4d.deck.length;
+  h4d.state = 0; h4d.hint = 0;
+  document.getElementById("h4dArea").innerHTML = `<div class="top"><div class="badge">${h4d.i + 1} / ${n}</div><div class="badge">⭐ Đúng: <span id="h4dScore">${h4d.score}</span></div></div>
+    <div class="progress"><div class="bar" style="width:${(h4d.i + 1) / n * 100}%"></div></div>
+    <div class="typing-target-card"><div style="font-size:24px;font-weight:700;line-height:1.5">${q.vi}</div><div class="sub" id="h4dHint" style="margin:8px 0 0">${q.zh[0].replace(/[，。？、！]/g, "").length} chữ Hán</div></div>
+    <input type="text" class="answer-box" id="h4dInput" lang="zh-CN" autocomplete="off" placeholder="Gõ tiếng Trung vào đây..." onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229){event.preventDefault();h4dEnter()}">
+    <div id="h4dFb"></div>
+    <div class="controls">
+      <button class="secondary" id="h4dHintBtn" onclick="h4dHintMore()">💡 Gợi ý 1 chữ</button>
+      <button class="secondary" id="h4dSkipBtn" onclick="h4dCheck(true)">👁 Xem đáp án</button>
+      <button class="primary" id="h4dGoBtn" onclick="h4dEnter()">✓ Kiểm tra</button>
+    </div>`;
+  document.getElementById("h4dInput").focus();
+}
+function h4dHintMore() {
+  const zh = h4d.deck[h4d.i].zh[0];
+  h4d.hint = Math.min(h4d.hint + 1, zh.length);
+  if (/[，。？、！]/.test(zh[h4d.hint - 1])) h4d.hint++;
+  document.getElementById("h4dHint").textContent = "Gợi ý: " + zh.slice(0, h4d.hint) + (h4d.hint < zh.length ? "…" : "");
+  document.getElementById("h4dInput").focus();
+}
+function h4dEnter() { if (h4d.state) h4dNext(); else h4dCheck(false); }
+function h4dCheck(reveal) {
+  if (h4d.state) return;
+  const q = h4d.deck[h4d.i], input = document.getElementById("h4dInput"), val = input.value.trim();
+  if (!val && !reveal) { input.focus(); return; }
+  const ok = !reveal && q.zh.some(a => h4dNorm(a) === h4dNorm(val));
+  h4d.state = 1; input.readOnly = true;
+  if (ok) h4d.score++; else h4d.wrong.push(q);
+  document.getElementById("h4dScore").textContent = h4d.score;
+  document.getElementById("h4dFb").innerHTML = `<div class="${ok ? "success" : "error"}">${ok ? "✓ Chính xác!" : "✗ Chưa đúng. Đáp án: " + q.zh[0]}</div><div class="pinyin">${q.zh[0]} <button class="speak" onclick="speakSafe('${q.zh[0]}')">🔊 Đọc</button></div>`;
+  document.getElementById("h4dHintBtn").classList.add("hidden");
+  document.getElementById("h4dSkipBtn").classList.add("hidden");
+  document.getElementById("h4dGoBtn").textContent = "Câu tiếp theo →";
+  speakSafe(q.zh[0]);
+}
+function h4dNext() {
+  if (h4d.i < h4d.deck.length - 1) { h4d.i++; h4dRender(); return; }
+  document.getElementById("h4dArea").innerHTML = `<h2>🎉 Hoàn thành: đúng ${h4d.score}/${h4d.deck.length} câu</h2><div class="controls">${h4d.wrong.length ? `<button class="primary" onclick="h4dStart(null, h4d.wrong)">🎯 Làm lại ${h4d.wrong.length} câu sai</button>` : ""}<button class="secondary" onclick="h4dStart()">🔁 Làm lại từ đầu</button></div>`;
+}
 h4Menu();
 
 /* ===== HSK 4: Flash card theo bài ===== */
@@ -10069,7 +10531,7 @@ function uiAlert(msg) { uiDialog(msg, false); }
     if (vis("examPane")) { if (ex.view !== "list") { orig.exBackToList(); return true; } return false; }
     if (vis("hsk1Pane") && vis("studyCard")) { orig.backToMenu(); return true; }
     if (vis("libPane") && vis("libCard")) { orig.libBack(); return true; }
-    if (vis("hsk4Pane")) for (const id of ["h4tCard", "h4wCard", "h4fCard", "h4lCard"]) if (vis(id)) { orig.h4Back(id); return true; }
+    if (vis("hsk4Pane")) for (const id of ["h4dCard", "h4tCard", "h4wCard", "h4fCard", "h4lCard"]) if (vis(id)) { orig.h4Back(id); return true; }
     if (vis("hsk3Pane")) { for (const id of H3_CARDS) if (vis(id)) { orig.h3Back(id); return true; } }
     if (vis("hsk2Pane")) {
       if (vis("npCard")) { orig.npBack(); return true; }
@@ -10083,7 +10545,7 @@ function uiAlert(msg) { uiDialog(msg, false); }
     if (vis("studyCard")) { orig.backToMenu(); any = true; }
     if (vis("libCard")) { orig.libBack(); any = true; }
     if (vis("npCard")) { orig.npBack(); any = true; }
-    for (const id of ["h4tCard", "h4wCard", "h4fCard", "h4lCard"]) if (vis(id)) { orig.h4Back(id); any = true; }
+    for (const id of ["h4dCard", "h4tCard", "h4wCard", "h4fCard", "h4lCard"]) if (vis(id)) { orig.h4Back(id); any = true; }
     for (const id of H3_CARDS) if (vis(id)) { orig.h3Back(id); any = true; }
     if (vis("oralCard")) { orig.oralBack(); any = true; }
     for (const id of ["sanCard", "fillCard", "matCard", "trnCard", "bjCard", "antCard", "ddCard", "h2rvCard", "dlg2Card", "h2nCard", "h2wCard"]) if (vis(id)) { orig.stBack(id); any = true; }
