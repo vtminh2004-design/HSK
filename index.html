@@ -422,7 +422,7 @@ body{background:var(--bg)}
 .lib-hz{font-size:21px;line-height:1.25}
 .lib-py{font-size:12px}
 .lib-w .np-tr{font-size:12.5px;margin-top:2px;line-height:1.3}
-.lib-w .bai{position:absolute;top:7px;right:8px;font-size:10px;font-weight:800;color:var(--mut);background:#f1f5f9;border-radius:999px;padding:1px 7px}
+.lib-w .bai{display:table;margin:0 0 4px auto;white-space:nowrap;font-size:10px;font-weight:800;color:var(--mut);background:#f1f5f9;border-radius:999px;padding:1px 7px}
 .lib-rule{border:1px solid var(--line);border-left:4px solid var(--red);background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.5}
 .lvtag{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:999px;margin-right:6px;vertical-align:1px;background:#e0f2fe;color:#0369a1}
 .lvtag.l2{background:#fef3c7;color:#92400e}
@@ -4801,6 +4801,599 @@ const LIB_H3 = `爱心|àixīn|(dt) lòng yêu thương
 作品|zuòpǐn|(dt) tác phẩm
 作者|zuòzhě|(dt) tác giả
 做客|zuòkè|làm khách`;
+/* ===== Thư viện: danh sách từ vựng HSK 4 (chữ|pinyin|nghĩa) ===== */
+const LIB_H4 = `爱情|àiqíng|(dt) tình yêu
+安排|ānpái|(đt) sắp xếp, an bài
+安全|ānquán|(tt) an toàn
+暗|àn|(tt) tối
+按时|ànshí|(pt) đúng giờ, đúng hạn
+按照|ànzhào|(gt) theo, căn cứ theo
+包括|bāokuò|(đt) bao gồm
+保护|bǎohù|(đt) bảo vệ, bảo hộ
+抱|bào|(đt) ôm, bế, ẵm
+抱歉|bàoqiàn|(tt) xin lỗi, áy náy
+报道|bàodào|(đt) đưa tin; (dt) bài báo, phóng sự
+报名|bàomíng|(đt) báo danh, đăng ký
+倍|bèi|(lượng từ) lần, gấp bội
+本来|běnlái|(pt) vốn dĩ, ban đầu; lẽ ra
+笨|bèn|(tt) ngốc nghếch
+笔记本|bǐjìběn|(dt) sổ tay; máy tính xách tay
+毕业|bìyè|(đt) tốt nghiệp
+遍|biàn|(lượng từ) lần, lượt
+标准|biāozhǔn|(dt) tiêu chuẩn
+表达|biǎodá|(đt) biểu đạt, bày tỏ
+表格|biǎogé|(dt) bảng, biểu mẫu
+表扬|biǎoyáng|(đt) biểu dương, tuyên dương
+饼干|bǐnggān|(dt) bánh quy
+并且|bìngqiě|(lt) hơn nữa, đồng thời
+博士|bóshì|(dt) tiến sĩ
+不但|búdàn|(lt) không những
+不过|búguò|(lt) nhưng, chẳng qua
+不得不|bùdébù|(pt) không thể không, buộc phải
+不管|bùguǎn|(lt) bất kể, cho dù
+不仅|bùjǐn|(lt) không chỉ
+部分|bùfen|(dt) bộ phận, phần
+擦|cā|(đt) lau, chùi, xoa
+猜|cāi|(đt) đoán
+材料|cáiliào|(dt) tài liệu, vật liệu
+参观|cānguān|(đt) tham quan
+差不多|chàbuduō|(tt) xấp xỉ, gần giống nhau; (pt) gần như
+尝|cháng|(đt) nếm
+长城|Chángchéng|(dt) Vạn Lý Trường Thành
+长江|Chángjiāng|(dt) Trường Giang
+场|chǎng|(lượng từ) trận, buổi
+超过|chāoguò|(đt) vượt qua, vượt quá
+吵|chǎo|(đt) cãi nhau; (tt) ồn ào
+成功|chénggōng|(đt) thành công
+成熟|chéngshú|(tt) trưởng thành, chín chắn
+诚实|chéngshí|(tt) thành thực, thật thà
+成为|chéngwéi|(đt) trở thành
+乘坐|chéngzuò|(đt) đi, đáp (máy bay, tàu xe)
+吃惊|chījīng|(đt) kinh ngạc, giật mình
+重新|chóngxīn|(pt) lại, làm lại từ đầu
+抽烟|chōuyān|(đt) hút thuốc
+出差|chūchāi|(đt) đi công tác
+出发|chūfā|(đt) xuất phát
+出生|chūshēng|(đt) sinh ra, ra đời
+传真|chuánzhēn|(dt) fax
+窗户|chuānghu|(dt) cửa sổ
+词典|cídiǎn|(dt) từ điển
+从来|cónglái|(pt) từ trước tới nay
+粗心|cūxīn|(tt) sơ ý, cẩu thả
+答案|dá’àn|(dt) đáp án
+打扮|dǎban|(đt) trang điểm, ăn diện
+打扰|dǎrǎo|(đt) làm phiền
+打印|dǎyìn|(đt) in
+打折|dǎzhé|(đt) giảm giá
+打针|dǎzhēn|(đt) tiêm
+大概|dàgài|(pt) khoảng, có lẽ
+大使馆|dàshǐguǎn|(dt) đại sứ quán
+代表|dàibiǎo|(dt) đại biểu; (đt) đại diện
+代替|dàitì|(đt) thay thế
+大夫|dàifu|(dt) bác sĩ, thầy thuốc
+当|dāng|(đt) làm (nghề, chức vụ); (gt) khi, lúc
+当地|dāngdì|(dt) bản địa, địa phương
+当时|dāngshí|(dt) lúc đó, đương thời
+刀|dāo|(dt) dao
+导游|dǎoyóu|(dt) hướng dẫn viên du lịch
+到处|dàochù|(pt) khắp nơi
+到底|dàodǐ|(pt) rốt cuộc
+道歉|dàoqiàn|(đt) xin lỗi
+得意|déyì|(tt) đắc ý
+得|de|(trợ từ) nối động từ/tính từ với bổ ngữ
+等|děng|(đt) đợi; (trợ từ) vân vân
+低|dī|(tt) thấp
+地球|dìqiú|(dt) Trái Đất, địa cầu
+地址|dìzhǐ|(dt) địa chỉ
+掉|diào|(đt) rơi, mất; giảm
+调查|diàochá|(đt) điều tra
+丢|diū|(đt) mất; vứt
+动作|dòngzuò|(dt) động tác
+堵车|dǔchē|(đt) tắc đường
+肚子|dùzi|(dt) bụng
+断|duàn|(đt) đứt, gãy
+对话|duìhuà|(dt) đối thoại
+对面|duìmiàn|(dt) đối diện
+顿|dùn|(lượng từ) bữa, trận
+朵|duǒ|(lượng từ) đoá
+而|ér|(lt) nhưng, mà
+儿童|értóng|(dt) nhi đồng, trẻ em
+发|fā|(đt) phát, gửi
+发生|fāshēng|(đt) phát sinh, xảy ra
+发展|fāzhǎn|(đt) phát triển
+法律|fǎlǜ|(dt) pháp luật
+翻译|fānyì|(đt) phiên dịch; (dt) người phiên dịch
+烦恼|fánnǎo|(tt) phiền não, buồn phiền
+反对|fǎnduì|(đt) phản đối
+反应|fǎnyìng|(dt) phản ứng
+范围|fànwéi|(dt) phạm vi
+方法|fāngfǎ|(dt) phương pháp
+方面|fāngmiàn|(dt) phương diện
+方向|fāngxiàng|(dt) phương hướng
+访问|fǎngwèn|(đt) thăm, phỏng vấn
+放弃|fàngqì|(đt) từ bỏ, vứt bỏ
+放暑假|fàng shǔjià|(đt) nghỉ hè
+……分之……|…fēnzhī…|… phần … (phân số)
+份|fèn|(lượng từ) phần, suất, bản
+丰富|fēngfù|(tt) phong phú
+风景|fēngjǐng|(dt) phong cảnh
+否则|fǒuzé|(lt) nếu không thì, bằng không
+符合|fúhé|(đt) phù hợp
+富|fù|(tt) giàu có, sung túc
+父亲|fùqīn|(dt) bố, phụ thân
+复印|fùyìn|(đt) photocopy, sao chép
+复杂|fùzá|(tt) phức tạp
+负责|fùzé|(đt) phụ trách; (tt) có trách nhiệm
+改变|gǎibiàn|(đt) thay đổi
+干杯|gānbēi|(đt) cạn ly
+干燥|gānzào|(tt) khô hanh
+感动|gǎndòng|(đt) cảm động
+感情|gǎnqíng|(dt) tình cảm
+感谢|gǎnxiè|(đt) cảm ơn
+干|gàn|(đt) làm
+感觉|gǎnjué|(đt) cảm thấy; (dt) cảm giác
+刚刚|gānggāng|(pt) vừa mới, vừa vặn
+高级|gāojí|(tt) cao cấp
+各|gè|(đại từ) mỗi, các
+个子|gèzi|(dt) vóc dáng
+公里|gōnglǐ|(lượng từ) kilômét
+工具|gōngjù|(dt) công cụ
+工资|gōngzī|(dt) tiền lương
+共同|gòngtóng|(tt) chung; (pt) cùng nhau
+够|gòu|(đt) đủ
+购物|gòuwù|(đt) mua sắm
+孤单|gūdān|(tt) cô đơn
+估计|gūjì|(đt) dự tính, ước đoán
+鼓励|gǔlì|(đt) cổ vũ, khích lệ
+鼓掌|gǔzhǎng|(đt) vỗ tay
+顾客|gùkè|(dt) khách hàng
+故意|gùyì|(pt) cố ý
+挂|guà|(đt) treo, móc
+关键|guānjiàn|(tt) then chốt; (dt) mấu chốt
+观众|guānzhòng|(dt) khán giả
+管理|guǎnlǐ|(đt) quản lý
+光|guāng|(dt) ánh sáng
+广播|guǎngbō|(đt) phát thanh; (dt) đài phát thanh
+广告|guǎnggào|(dt) quảng cáo
+逛|guàng|(đt) đi dạo (phố)
+规定|guīdìng|(dt) quy định
+国际|guójì|(dt) quốc tế
+果然|guǒrán|(pt) quả nhiên
+过|guò|(đt) qua, đi qua
+过程|guòchéng|(dt) quá trình
+海洋|hǎiyáng|(dt) hải dương, biển cả
+害羞|hàixiū|(tt) xấu hổ, ngại ngùng
+寒假|hánjià|(dt) kỳ nghỉ đông
+汗|hàn|(dt) mồ hôi
+航班|hángbān|(dt) chuyến bay
+好处|hǎochù|(dt) điểm tốt, lợi ích
+好像|hǎoxiàng|(đt) giống như; (pt) dường như
+号码|hàomǎ|(dt) số, mã số
+合格|hégé|(tt) hợp lệ, đạt tiêu chuẩn
+合适|héshì|(tt) thích hợp
+盒子|hézi|(dt) cái hộp
+猴子|hóuzi|(dt) con khỉ
+厚|hòu|(tt) dày
+后悔|hòuhuǐ|(đt) hối hận
+后来|hòulái|(dt) sau này, về sau
+忽然|hūrán|(pt) đột nhiên
+护士|hùshi|(dt) y tá
+互相|hùxiāng|(pt) lẫn nhau
+怀疑|huáiyí|(đt) hoài nghi
+会议|huìyì|(dt) hội nghị
+活动|huódòng|(dt) hoạt động
+活泼|huópō|(tt) hoạt bát, nhanh nhẹn
+火|huǒ|(dt) lửa; (tt) nổi, hot
+获得|huòdé|(đt) đạt được, giành được
+基础|jīchǔ|(dt) cơ sở, nền tảng
+激动|jīdòng|(tt) kích động, xúc động
+积极|jījí|(tt) tích cực, hăng hái
+积累|jīlěi|(đt) tích lũy
+极其|jíqí|(pt) cực kỳ, vô cùng
+集合|jíhé|(đt) tập hợp, tụ tập
+即使|jíshǐ|(lt) cho dù, dù cho
+及时|jíshí|(tt) kịp thời
+寄|jì|(đt) gửi
+记者|jìzhě|(dt) ký giả, phóng viên, nhà báo
+计划|jìhuà|(dt) kế hoạch
+既然|jìrán|(lt) đã, nếu đã
+技术|jìshù|(dt) kỹ thuật
+继续|jìxù|(đt) tiếp tục
+家具|jiājù|(dt) đồ nội thất
+加班|jiābān|(đt) tăng ca
+加油站|jiāyóuzhàn|(dt) trạm xăng
+假|jiǎ|(tt) giả
+价格|jiàgé|(dt) giá cả
+坚持|jiānchí|(đt) kiên trì
+减肥|jiǎnféi|(đt) giảm cân
+减少|jiǎnshǎo|(đt) giảm bớt
+将来|jiānglái|(dt) tương lai
+奖金|jiǎngjīn|(dt) tiền thưởng
+降低|jiàngdī|(đt) giảm xuống, hạ thấp
+交|jiāo|(đt) giao, nộp; kết (bạn)
+交流|jiāoliú|(đt) giao lưu, trao đổi
+交通|jiāotōng|(dt) giao thông
+骄傲|jiāo’ào|(tt) tự hào; kiêu ngạo
+饺子|jiǎozi|(dt) bánh chẻo, sủi cảo
+教授|jiàoshòu|(dt) giáo sư
+教育|jiàoyù|(dt) giáo dục
+接受|jiēshòu|(đt) tiếp nhận, chấp nhận
+结果|jiéguǒ|(dt) kết quả
+节约|jiéyuē|(đt) tiết kiệm
+解释|jiěshì|(đt) giải thích
+尽管|jǐnguǎn|(lt) mặc dù; (pt) cứ việc
+紧张|jǐnzhāng|(tt) lo lắng, hồi hộp
+进行|jìnxíng|(đt) tiến hành
+禁止|jìnzhǐ|(đt) cấm
+精彩|jīngcǎi|(tt) đặc sắc, xuất sắc
+精神|jīngshén|(dt) tinh thần
+经济|jīngjì|(dt) kinh tế
+经验|jīngyàn|(dt) kinh nghiệm
+京剧|jīngjù|(dt) Kinh kịch
+经常|jīngcháng|(pt) thường xuyên
+竟然|jìngrán|(pt) vậy mà, lại (bất ngờ)
+竞争|jìngzhēng|(đt) cạnh tranh
+镜子|jìngzi|(dt) cái gương
+究竟|jiūjìng|(pt) rốt cuộc
+举办|jǔbàn|(đt) tổ chức, cử hành
+拒绝|jùjué|(đt) từ chối, cự tuyệt
+距离|jùlí|(dt) khoảng cách, cự ly
+开玩笑|kāi wánxiào|(đt) nói đùa
+看法|kànfǎ|(dt) cách nhìn, quan điểm
+考虑|kǎolǜ|(đt) suy nghĩ, cân nhắc
+棵|kē|(lượng từ) cây
+科学|kēxué|(dt) khoa học
+咳嗽|késou|(đt) ho
+可怜|kělián|(tt) đáng thương
+可是|kěshì|(lt) nhưng
+可惜|kěxī|(tt) đáng tiếc
+肯定|kěndìng|(đt) khẳng định; (pt) chắc chắn
+空气|kōngqì|(dt) không khí
+恐怕|kǒngpà|(pt) e rằng, sợ rằng
+苦|kǔ|(tt) đắng; khổ
+宽|kuān|(tt) rộng
+困|kùn|(tt) buồn ngủ
+困难|kùnnan|(tt) khó khăn; (dt) sự khó khăn
+扩大|kuòdà|(đt) mở rộng
+拉|lā|(đt) kéo
+垃圾桶|lājītǒng|(dt) thùng rác
+辣|là|(tt) cay
+来不及|láibují|(đt) không kịp
+来得及|láidejí|(đt) kịp
+懒|lǎn|(tt) lười
+浪费|làngfèi|(đt) lãng phí
+浪漫|làngmàn|(tt) lãng mạn
+老虎|lǎohǔ|(dt) con hổ
+冷静|lěngjìng|(tt) bình tĩnh
+理发|lǐfà|(đt) cắt tóc
+理解|lǐjiě|(đt) hiểu, lý giải
+理想|lǐxiǎng|(dt) lý tưởng
+礼貌|lǐmào|(dt) phép lịch sự; (tt) lễ phép, lịch sự
+厉害|lìhai|(tt) lợi hại, giỏi
+力气|lìqi|(dt) sức lực
+例如|lìrú|(đt) ví dụ như
+俩|liǎ|(số từ) hai (người)
+连|lián|(gt) ngay cả; (pt) liên tiếp
+联系|liánxì|(đt) liên hệ
+凉快|liángkuai|(tt) mát mẻ
+亮|liàng|(tt) sáng; (đt) phát sáng
+聊天|liáotiān|(đt) trò chuyện
+另外|lìngwài|(lt) ngoài ra
+留|liú|(đt) ở lại, lưu lại
+留学|liúxué|(đt) du học
+流泪|liúlèi|(đt) rơi lệ, khóc
+流利|liúlì|(tt) lưu loát
+流行|liúxíng|(tt) thịnh hành
+乱|luàn|(tt) loạn, lộn xộn
+律师|lǜshī|(dt) luật sư
+麻烦|máfan|(đt) làm phiền; (tt) phiền phức
+马虎|mǎhu|(tt) qua loa, sơ sài
+满|mǎn|(tt) đầy
+毛巾|máojīn|(dt) khăn mặt, khăn lông
+美丽|měilì|(tt) đẹp đẽ, mỹ lệ
+梦|mèng|(dt) giấc mơ, giấc mộng
+密码|mìmǎ|(dt) mật mã, mật khẩu
+免费|miǎnfèi|(đt) miễn phí
+民族|mínzú|(dt) dân tộc
+母亲|mǔqīn|(dt) mẹ
+目的|mùdì|(dt) mục đích
+耐心|nàixīn|(tt) kiên nhẫn
+难道|nándào|(pt) lẽ nào
+难受|nánshòu|(tt) khó chịu
+内|nèi|(dt) bên trong
+内容|nèiróng|(dt) nội dung
+能力|nénglì|(dt) năng lực
+年龄|niánlíng|(dt) tuổi
+农村|nóngcūn|(dt) nông thôn
+弄|nòng|(đt) làm
+暖和|nuǎnhuo|(tt) ấm áp
+偶尔|ǒu’ěr|(pt) thỉnh thoảng
+排列|páiliè|(đt) xếp hàng, sắp xếp
+判断|pànduàn|(đt) phán đoán
+陪|péi|(đt) đi cùng, ở bên
+批评|pīpíng|(đt) phê bình
+皮肤|pífū|(dt) da, làn da
+脾气|píqi|(dt) tính khí
+篇|piān|(lượng từ) bài (văn)
+骗|piàn|(đt) lừa
+乒乓球|pīngpāngqiú|(dt) bóng bàn
+平时|píngshí|(dt) ngày thường, bình thường
+瓶子|píngzi|(dt) cái bình, lọ
+破|pò|(đt) vỡ, rách; (tt) hỏng, rách
+普遍|pǔbiàn|(tt) phổ biến
+其次|qícì|(đại từ) thứ hai, tiếp theo
+其中|qízhōng|(dt) trong đó
+起飞|qǐfēi|(đt) cất cánh
+起来|qǐlái|(đt) đứng lên, thức dậy
+气候|qìhòu|(dt) khí hậu
+千万|qiānwàn|(pt) nhất thiết, nhớ đừng; (số từ) chục triệu
+签证|qiānzhèng|(dt) thị thực, visa
+墙|qiáng|(dt) tường
+敲|qiāo|(đt) gõ
+桥|qiáo|(dt) cây cầu
+巧克力|qiǎokèlì|(dt) sô-cô-la
+亲戚|qīnqi|(dt) họ hàng, người thân
+轻|qīng|(tt) nhẹ
+轻松|qīngsōng|(tt) nhẹ nhõm, thoải mái
+情况|qíngkuàng|(dt) tình hình, tình trạng
+请假|qǐngjià|(đt) xin nghỉ
+请客|qǐngkè|(đt) mời khách, đãi
+穷|qióng|(tt) nghèo
+区别|qūbié|(dt) sự khác biệt; (đt) phân biệt
+取|qǔ|(đt) lấy
+全部|quánbù|(dt) toàn bộ
+缺点|quēdiǎn|(dt) khuyết điểm
+缺少|quēshǎo|(đt) thiếu
+却|què|(pt) lại, nhưng mà
+确实|quèshí|(tt) xác thực; (pt) quả thực
+群|qún|(lượng từ) bầy, đàn, nhóm
+然而|rán’ér|(lt) nhưng mà, thế mà
+热闹|rènao|(tt) náo nhiệt, sôi động
+人民币|rénmínbì|(dt) Nhân dân tệ
+任何|rènhé|(đại từ) bất kỳ
+任务|rènwù|(dt) nhiệm vụ
+仍|réng|(pt) vẫn
+仍然|réngrán|(pt) vẫn, vẫn cứ
+日记|rìjì|(dt) nhật ký
+入口|rùkǒu|(dt) lối vào; (đt) nhập khẩu
+软|ruǎn|(tt) mềm
+散步|sànbù|(đt) đi dạo, tản bộ
+沙发|shāfā|(dt) sofa
+商量|shāngliang|(đt) thương lượng, bàn bạc
+伤心|shāngxīn|(tt) đau lòng, thương tâm
+稍微|shāowēi|(pt) hơi, một chút
+社会|shèhuì|(dt) xã hội
+深|shēn|(tt) sâu
+申请|shēnqǐng|(đt) xin, nộp đơn
+甚至|shènzhì|(lt) thậm chí
+生活|shēnghuó|(dt) cuộc sống
+生命|shēngmìng|(dt) sinh mệnh
+省|shěng|(dt) tỉnh; (đt) tiết kiệm
+剩|shèng|(đt) thừa, còn lại
+失败|shībài|(đt) thất bại
+失望|shīwàng|(tt) thất vọng
+师傅|shīfu|(dt) sư phụ, bác thợ
+湿润|shīrùn|(tt) ẩm ướt
+狮子|shīzi|(dt) sư tử
+十分|shífēn|(pt) rất, vô cùng
+实际|shíjì|(dt) thực tế
+实在|shízài|(tt) chân thật; (pt) thực sự
+食品|shípǐn|(dt) thực phẩm
+使用|shǐyòng|(đt) sử dụng
+试|shì|(đt) thử
+市场|shìchǎng|(dt) chợ, thị trường
+适合|shìhé|(đt) thích hợp
+适应|shìyìng|(đt) thích ứng
+收|shōu|(đt) nhận, thu
+收入|shōurù|(dt) thu nhập
+收拾|shōushi|(đt) thu dọn
+首都|shǒudū|(dt) thủ đô
+首先|shǒuxiān|(pt) đầu tiên
+受不了|shòubuliǎo|(đt) chịu không nổi
+收到|shōudào|(đt) nhận được
+售货员|shòuhuòyuán|(dt) nhân viên bán hàng
+输|shū|(đt) thua
+熟悉|shúxi|(đt) quen thuộc, hiểu rõ
+数量|shùliàng|(dt) số lượng
+数字|shùzì|(dt) chữ số
+帅|shuài|(tt) đẹp trai
+顺便|shùnbiàn|(pt) nhân tiện, tiện thể
+顺利|shùnlì|(tt) thuận lợi
+顺序|shùnxù|(dt) thứ tự
+说明|shuōmíng|(đt) nói rõ, thuyết minh
+硕士|shuòshì|(dt) thạc sĩ
+死|sǐ|(đt) chết, mất
+速度|sùdù|(dt) tốc độ
+塑料袋|sùliàodài|(dt) túi ni lông
+酸|suān|(tt) chua
+算|suàn|(đt) tính; coi là
+随便|suíbiàn|(tt) tùy ý, tùy tiện
+随着|suízhe|(gt) theo, cùng với
+孙子|sūnzi|(dt) cháu trai (nội)
+所有|suǒyǒu|(tt) tất cả
+台|tái|(dt) đài, bệ; (lượng từ) chiếc (máy)
+抬|tái|(đt) nhấc, khiêng, giơ lên
+态度|tàidu|(dt) thái độ
+谈|tán|(đt) nói chuyện, bàn
+弹钢琴|tán gāngqín|(đt) đánh đàn piano
+汤|tāng|(dt) canh, súp
+趟|tàng|(lượng từ) chuyến
+糖|táng|(dt) đường, kẹo
+躺|tǎng|(đt) nằm
+讨厌|tǎoyàn|(đt) ghét; (tt) đáng ghét
+特点|tèdiǎn|(dt) đặc điểm
+提供|tígōng|(đt) cung cấp
+提前|tíqián|(đt) làm trước, sớm hơn dự định
+提醒|tíxǐng|(đt) nhắc nhở
+填空|tiánkòng|(đt) điền vào chỗ trống
+条件|tiáojiàn|(dt) điều kiện
+停止|tíngzhǐ|(đt) dừng lại, đình chỉ
+挺|tǐng|(pt) rất, khá
+通过|tōngguò|(đt) thông qua, vượt qua
+通知|tōngzhī|(đt) thông báo
+同情|tóngqíng|(đt) đồng cảm, thông cảm
+腿|tuǐ|(dt) chân, cẳng
+推迟|tuīchí|(đt) hoãn lại, lùi lại
+脱|tuō|(đt) cởi
+袜子|wàzi|(dt) tất, vớ
+完全|wánquán|(tt) hoàn toàn
+往|wǎng|(gt) về phía, hướng tới
+往往|wǎngwǎng|(pt) thường hay
+网球|wǎngqiú|(dt) quần vợt, tennis
+网站|wǎngzhàn|(dt) trang web
+危险|wēixiǎn|(tt) nguy hiểm
+味道|wèidao|(dt) hương vị
+温度|wēndù|(dt) nhiệt độ
+文章|wénzhāng|(dt) bài văn, bài viết
+握手|wòshǒu|(đt) bắt tay
+污染|wūrǎn|(đt) ô nhiễm
+无|wú|(đt) không, không có
+无聊|wúliáo|(tt) buồn chán, nhạt nhẽo
+无论|wúlùn|(lt) bất luận, bất kể
+误会|wùhuì|(đt) hiểu lầm
+西红柿|xīhóngshì|(dt) cà chua
+吸引|xīyǐn|(đt) thu hút, hấp dẫn
+洗衣机|xǐyījī|(dt) máy giặt
+咸|xián|(tt) mặn
+现代|xiàndài|(dt) hiện đại
+羡慕|xiànmù|(đt) ngưỡng mộ
+限制|xiànzhì|(đt) hạn chế, giới hạn
+香|xiāng|(tt) thơm
+相反|xiāngfǎn|(tt) tương phản, ngược lại
+详细|xiángxì|(tt) kỹ càng, tỉ mỉ
+响|xiǎng|(đt) vang lên, kêu; (tt) vang
+消息|xiāoxi|(dt) tin tức
+小说|xiǎoshuō|(dt) tiểu thuyết
+笑话|xiàohua|(dt) truyện cười
+效果|xiàoguǒ|(dt) hiệu quả
+辛苦|xīnkǔ|(tt) vất vả, cực khổ
+心情|xīnqíng|(dt) tâm trạng
+信任|xìnrèn|(đt) tín nhiệm, tin tưởng
+信心|xìnxīn|(dt) niềm tin, lòng tự tin
+信用卡|xìnyòngkǎ|(dt) thẻ tín dụng
+兴奋|xīngfèn|(tt) hưng phấn, phấn khích
+行|xíng|(đt) đi, làm; (tt) được, ổn
+醒|xǐng|(đt) tỉnh
+性别|xìngbié|(dt) giới tính
+性格|xìnggé|(dt) tính cách
+幸福|xìngfú|(tt) hạnh phúc
+修|xiū|(đt) sửa
+许多|xǔduō|(số từ) rất nhiều
+雪|xuě|(dt) tuyết
+压力|yālì|(dt) áp lực
+牙膏|yágāo|(dt) kem đánh răng
+亚洲|Yàzhōu|(dt) châu Á
+呀|yā|(trợ từ) a, nhé (cảm thán)
+盐|yán|(dt) muối
+严格|yángé|(tt) nghiêm khắc
+严重|yánzhòng|(tt) nghiêm trọng
+研究生|yánjiūshēng|(dt) nghiên cứu sinh
+演出|yǎnchū|(đt) biểu diễn
+演员|yǎnyuán|(dt) diễn viên
+阳光|yángguāng|(dt) ánh nắng mặt trời
+养成|yǎngchéng|(đt) hình thành, nuôi dưỡng (thói quen)
+样子|yàngzi|(dt) hình dáng, kiểu dáng, vẻ
+邀请|yāoqǐng|(đt) mời
+钥匙|yàoshi|(dt) chìa khóa
+也许|yěxǔ|(pt) có lẽ
+页|yè|(lượng từ) trang
+叶子|yèzi|(dt) chiếc lá
+一切|yíqiè|(đại từ) tất cả
+以|yǐ|(gt) lấy, bằng; (lt) để
+亿|yì|(số từ) trăm triệu
+意见|yìjiàn|(dt) ý kiến
+艺术|yìshù|(dt) nghệ thuật
+因此|yīncǐ|(lt) do đó, vì vậy
+饮料|yǐnliào|(dt) đồ uống
+引起|yǐnqǐ|(đt) gây nên, dẫn tới
+印象|yìnxiàng|(dt) ấn tượng
+赢|yíng|(đt) thắng
+硬|yìng|(tt) cứng
+勇敢|yǒnggǎn|(tt) dũng cảm
+永远|yǒngyuǎn|(pt) mãi mãi, vĩnh viễn
+优点|yōudiǎn|(dt) ưu điểm
+优秀|yōuxiù|(tt) xuất sắc, ưu tú
+幽默|yōumò|(tt) hài hước
+由|yóu|(gt) do, từ
+由于|yóuyú|(lt) bởi vì, do
+尤其|yóuqí|(pt) đặc biệt là
+有趣|yǒuqù|(tt) thú vị
+友好|yǒuhǎo|(tt) hữu hảo, thân thiện
+友谊|yǒuyì|(dt) tình bạn, hữu nghị
+愉快|yúkuài|(tt) vui vẻ
+于是|yúshì|(lt) thế là
+与|yǔ|(lt) và, với
+语法|yǔfǎ|(dt) ngữ pháp
+语言|yǔyán|(dt) ngôn ngữ
+羽毛球|yǔmáoqiú|(dt) cầu lông
+预习|yùxí|(đt) chuẩn bị bài trước
+圆|yuán|(tt) tròn
+原来|yuánlái|(pt) hóa ra; (tt) ban đầu, vốn
+原谅|yuánliàng|(đt) tha thứ
+原因|yuányīn|(dt) nguyên nhân
+约会|yuēhuì|(đt) hẹn hò; (dt) cuộc hẹn
+阅读|yuèdú|(đt) đọc
+允许|yǔnxǔ|(đt) cho phép
+杂志|zázhì|(dt) tạp chí
+咱们|zánmen|(đại từ) chúng ta
+暂时|zànshí|(pt) tạm thời
+脏|zāng|(tt) bẩn
+责任|zérèn|(dt) trách nhiệm
+增加|zēngjiā|(đt) tăng thêm
+增长|zēngzhǎng|(đt) tăng trưởng
+窄|zhǎi|(tt) chật, hẹp
+招聘|zhāopìn|(đt) tuyển dụng
+真正|zhēnzhèng|(tt) chân chính, thực sự
+整理|zhěnglǐ|(đt) sắp xếp, thu dọn
+整齐|zhěngqí|(tt) gọn gàng, ngăn nắp
+正常|zhèngcháng|(tt) bình thường
+正好|zhènghǎo|(pt) vừa hay, đúng lúc
+正确|zhèngquè|(tt) chính xác, đúng đắn
+正式|zhèngshì|(tt) chính thức
+证明|zhèngmíng|(đt) chứng minh
+之|zhī|(trợ từ) của (văn viết)
+只|zhǐ|(pt) chỉ, chỉ có
+支持|zhīchí|(đt) ủng hộ
+知识|zhīshi|(dt) kiến thức, tri thức
+值得|zhídé|(đt) đáng
+直接|zhíjiē|(tt) trực tiếp
+植物|zhíwù|(dt) thực vật, cây cối
+职业|zhíyè|(dt) nghề nghiệp
+指|zhǐ|(đt) chỉ
+只好|zhǐhǎo|(pt) đành phải
+只要|zhǐyào|(lt) chỉ cần
+质量|zhìliàng|(dt) chất lượng
+至少|zhìshǎo|(pt) ít nhất, tối thiểu
+制造|zhìzào|(đt) chế tạo, sản xuất
+中文|Zhōngwén|(dt) tiếng Trung
+重点|zhòngdiǎn|(dt) trọng điểm
+重视|zhòngshì|(đt) coi trọng, chú trọng
+周围|zhōuwéi|(dt) xung quanh
+猪|zhū|(dt) con lợn
+逐渐|zhújiàn|(pt) dần dần
+主动|zhǔdòng|(tt) chủ động
+祝贺|zhùhè|(đt) chúc mừng
+著名|zhùmíng|(tt) nổi tiếng
+专门|zhuānmén|(pt) chuyên, riêng
+专业|zhuānyè|(dt) chuyên ngành
+赚|zhuàn|(đt) kiếm (tiền), lãi
+撞|zhuàng|(đt) đụng, va chạm
+准确|zhǔnquè|(tt) chính xác
+准时|zhǔnshí|(tt) đúng giờ
+仔细|zǐxì|(tt) tỉ mỉ, cẩn thận
+自然|zìrán|(dt) tự nhiên
+总结|zǒngjié|(đt) tổng kết
+租|zū|(đt) thuê
+组成|zǔchéng|(đt) cấu thành, tạo thành
+组织|zǔzhī|(đt) tổ chức; (dt) tổ chức
+嘴|zuǐ|(dt) miệng, mồm
+最好|zuìhǎo|(pt) tốt nhất
+最后|zuìhòu|(dt) cuối cùng
+尊重|zūnzhòng|(đt) tôn trọng
+做生意|zuò shēngyi|(đt) làm ăn, kinh doanh
+座|zuò|(lượng từ) toà, ngọn; (dt) chỗ ngồi
+座位|zuòwèi|(dt) chỗ ngồi
+作者|zuòzhě|(dt) tác giả`;
 function libBuild() {
   if (LIB_WORDS) return LIB_WORDS;
   const idx = {}; LIB_WORDS = [];
@@ -4816,6 +5409,13 @@ function libBuild() {
   ANT_PAIRS.forEach(p => { add(p.a, p.pa, p.va, "2"); add(p.b, p.pb, p.vb, "2"); });
   LIB_EXTRA.split("\n").forEach(l => { const [hz, py, vi] = l.split("|"); add(hz, py, vi, "2"); });
   H4_WORDS.forEach(w => add(w.hz, w.py, w.vi, "4", w.bai));
+  const key = (hz, py) => hz + "|" + py.toLowerCase().replace(/[\s'’…·]+/g, "");
+  const have = {}; LIB_WORDS.forEach(w => (have[key(w.hz, w.py)] = have[key(w.hz, w.py)] || []).push(w));
+  LIB_H4.split("\n").forEach(l => {
+    const [hz, py, vi] = l.split("|"), hit = have[key(hz, py)];
+    if (hit) { const w = hit.find(x => x.h4) || hit[0]; w.x4 = 1; w.n += "hsk4"; }
+    else LIB_WORDS.push({ hz, py, vi, lv: "4", bai: "", x4: 1, n: libNorm(hz + py + vi + "hsk4") });
+  });
   return LIB_WORDS;
 }
 function libChips(fn) {
@@ -4824,10 +5424,10 @@ function libChips(fn) {
 function libSetLv(v) { libLv = v; libRand = null; document.getElementById("libChipsW").innerHTML = libChips("libSetLv"); libSearch(); }
 function libSearch() {
   const all = libBuild(), el = document.getElementById("libQ"), q = libNorm(el ? el.value : "");
-  const list = all.filter(w => (libLv === "all" || (libLv === "4" ? w.h4 : (w.lv === libLv || (libLv === "3" && w.h3)))) && (!q || w.n.includes(q)));
-  document.getElementById("libCount").textContent = `${list.length} từ${libLv === "all" ? "" : " · HSK " + libLv} · ★ = ngoài đại cương${libLv === "all" || libLv === "3" ? " · dt danh từ, đt động từ, tt tính từ, pt phó từ, gt giới từ, lt liên từ" : ""}`;
+  const list = all.filter(w => (libLv === "all" || (libLv === "4" ? (w.h4 || w.x4) : (w.lv === libLv || (libLv === "3" && w.h3)))) && (!q || w.n.includes(q)));
+  document.getElementById("libCount").textContent = `${list.length} từ${libLv === "all" ? "" : " · HSK " + libLv} · ★ = ngoài đại cương${libLv !== "1" && libLv !== "2" ? " · dt danh từ, đt động từ, tt tính từ, pt phó từ, gt giới từ, lt liên từ" : ""}`;
   const shown = q ? list.slice(0, LIB_N) : (libRand && libRand.lv === libLv ? libRand.l : (libRand = { lv: libLv, l: shuffleArray(list).slice(0, LIB_N) }).l);
-  document.getElementById("libWords").innerHTML = shown.map(w => `<div class="lib-w">${libLv === "4" && w.h4 ? `<span class="bai">HSK 4 · Bài ${w.h4}</span>` : (w.bai ? `<span class="bai">Bài ${w.bai}</span>` : "")}<div class="lib-hz">${w.hz}${w.star ? " ★" : ""}</div><div class="lib-py">${w.py}</div><div class="np-tr">${w.vi}</div></div>`).join("") + (list.length > shown.length ? `<div class="sub" style="grid-column:1/-1">${q ? "Đang hiện " + shown.length + " từ đầu tiên — gõ thêm để lọc hẹp hơn." : "Đang hiện " + shown.length + " từ ngẫu nhiên — dùng ô tìm kiếm để tìm từ khác."}</div>` : "") + (list.length ? "" : `<div class="sub" style="grid-column:1/-1">Không tìm thấy từ phù hợp.</div>`);
+  document.getElementById("libWords").innerHTML = shown.map(w => `<div class="lib-w">${libLv === "4" ? (w.h4 ? `<span class="bai">HSK 4 · Bài ${w.h4}</span>` : "") : (w.bai ? `<span class="bai">Bài ${w.bai}</span>` : "")}<div class="lib-hz">${w.hz}${w.star ? " ★" : ""}</div><div class="lib-py">${w.py}</div><div class="np-tr">${w.vi}</div></div>`).join("") + (list.length > shown.length ? `<div class="sub" style="grid-column:1/-1">${q ? "Đang hiện " + shown.length + " từ đầu tiên — gõ thêm để lọc hẹp hơn." : "Đang hiện " + shown.length + " từ ngẫu nhiên — dùng ô tìm kiếm để tìm từ khác."}</div>` : "") + (list.length ? "" : `<div class="sub" style="grid-column:1/-1">Không tìm thấy từ phù hợp.</div>`);
 }
 function libGram(v) { libLv = v; document.getElementById("libChipsW").innerHTML = libChips("libGram"); document.querySelectorAll("#libArea [data-lv]").forEach(e => { e.classList.toggle("hidden", v !== "all" && e.dataset.lv !== v); }); }
 function openLib(kind) {
@@ -9126,411 +9726,411 @@ Object.entries({"了解":"liǎojiě","原来":"yuánlái","完成":"wánchéng",
 Object.entries({"哈尔滨":"hāěrbīn","尔":"ěr","滨":"bīn","冻":"dòng","类":"lèi","摘":"zhāi","距":"jù","相距":"xiāngjù","较":"jiào","倡":"chàng","提倡":"tíchàng","性":"xìng","一次性":"yícìxìng","邀":"yāo","邀请":"yāoqǐng","底":"dǐ","月底":"yuèdǐ","扔":"rēng","活":"huó","可惜":"kěxī","惜":"xī","相处":"xiāngchǔ","处":"chǔ","夫妻":"fūqī","此示":"cǐ shì","表示":"biǎoshì","此":"cǐ","经":"jīng","生活":"shēnghuó","婚姻":"hūnyīn","姻":"yīn","阶段":"jiēduàn","段":"duàn","呀":"ya","与":"yǔ","听":"tīng","实在":"shízài","吸引":"xīyǐn","并":"bìng"}).forEach(([k, v]) => { if (!PYD[k]) PYD[k] = v; });
 /* ===== HSK 4: Điền từ (nhìn tiếng Việt, gõ tiếng Trung) ===== */
 const H4_DIEN = {
-"1": `Xin visa du học|申请留学签证
-Nhận được giấy thông báo nhập học|收到入学通知/收到入学通知书
-Mang theo giấy tờ và hồ sơ|带好证件和材料
-Thẻ sinh viên đại học|大学学生证
-Bất kì ai cũng có thể xin|任何人都可以申请
-Ăn cơm ở nhà ăn|在食堂吃饭
-Một ngọn núi|一座山
-Giành được học bổng|获得奖学金
-Thể hiện của anh ấy rất tốt|他的表现很好
-Nếu bạn có thời gian|要是你有时间
-Giảm bớt áp lực kinh tế|减轻经济压力
-Cùng nhau cố gắng|一起加油
-Cùng với sự phát triển kinh tế|随着经济的发展/随着经济发展
-Chuyên ngành đại học của tôi|我的本科专业
-Khoá học thạc sĩ|硕士课程
-Học viên cao học thương mại quốc tế|国际贸易研究生/国际贸易专业研究生
-Nghiên cứu sinh tiến sĩ đang làm nghiên cứu|博士研究生在做研究
-Tham gia hoạt động giao lưu|参加交流活动
-Thông qua giao lưu để thích ứng|通过交流来适应
-Tương lai tôi muốn làm giáo viên|我将来想当教师
-Trở thành một nhà giáo dục|成为一名教育家/成为一个教育家
-Kiến thức về phương diện này|这方面的知识
-Một phương diện khác|另一方面/另一个方面
-Đại sứ quán thông báo cho tôi|大使馆通知我
-Chuẩn bị hồ sơ xin học bổng|准备申请奖学金的材料
-Xin đem theo giấy tờ của bạn|请带上你的证件
-Bất kì vấn đề gì|任何问题
-Nhà ăn của trường rất lớn|学校的食堂很大
-Chúng tôi đi leo ngọn núi kia|我们去爬那座山
-Anh ấy xin được học bổng rồi|他申请到奖学金了
-Nếu trời mưa thì đừng đi|要是下雨就别去了/要是下雨就不要去了
-Vận động giúp giảm áp lực|运动可以减轻压力
-Áp lực học tập rất lớn|学习压力很大
-Cố gắng lên, bạn làm được|加油，你可以的
-Chọn khoá học và chuyên ngành|选课程和专业
-Cô ấy đang học thạc sĩ|她在读硕士
-Anh ấy là một tiến sĩ|他是一位博士/他是一个博士
-Nghiên cứu vấn đề giáo dục|研究教育问题
-Thích ứng với cuộc sống đại học|适应大学生活
-Giao lưu quốc tế|国际交流`,
-"2": `Chủ nhà cho thuê nhà|房东出租房子
-Tiền thuê nhà hơi đắt|房租有点儿贵/房租有点贵
-Dọn dẹp phòng khách|收拾客厅
-Tôi muốn thuê một căn nhà|我想租一套房子/我想租一个房子
-Ừ, phòng này rất sáng|嗯，这个房间很亮
-Tôi tốt nghiệp rồi mà|我就是毕业了/我毕业了
-Trồng hoa xung quanh nhà|在房子周围种花
-Tiền thuê rẻ, nhưng hơi xa|房租便宜，不过有点儿远/房租便宜，不过有点远
-E rằng không kịp nhận học bổng|恐怕得不到奖学金了
-Xung quanh nhà ăn rất náo nhiệt|食堂周围很热闹
-Sắp dọn vào ở|快要入住了
-Ngày nào cũng viết nhật kí|每天都写日记
-Chúc việc xin visa thuận lợi|祝申请签证顺利
-Nhà bếp sáng và sạch|厨房又亮又干净
-Một cái tivi|一台电视
-Ngày thường tôi ăn ở nhà ăn|平常我在食堂吃饭
-Về cơ bản đã dọn xong|基本上收拾好了
-Cả căn nhà|整个房子/整个房间
-Một chiếc khăn mặt mới|一条新毛巾
-Cho tôi một lời khuyên|给我一个建议
-Tra thông tin cho thuê nhà|查看出租信息
-Tìm tài liệu nghiên cứu|查找研究材料
-Tiếp đó gửi giấy thông báo|接着发通知
-Vừa đi học đồng thời vừa đi làm|上学的同时工作
-Vị trí và giá cả đều lí tưởng|位置和价格都很理想
-Do lương không cao|由于工资不高
-Tôi nghe hiểu và nhớ được rồi|我听懂并记住了
-Rất có cảm giác an toàn|很有安全感
-Chủ nhà đang dọn dẹp nhà bếp|房东在收拾厨房
-Mỗi tháng nộp tiền thuê nhà|每个月交房租
-Tôi muốn cho thuê phòng này|我想出租这个房间
-Sau khi tốt nghiệp muốn làm giáo viên|毕业以后想当教师
-Nhà ăn ngày thường rất náo nhiệt|食堂平常很热闹
-Phòng khách vừa to vừa sáng|客厅又大又亮
-Giá cả xung quanh đây không rẻ|这周围的价格不便宜
-Vị trí của trường đại học|大学的位置
-Lương của anh ấy rất lí tưởng|他的工资很理想
-Cho tôi xem thông tin chuyên ngành|让我看看专业信息
-Nhà ăn mở cửa rồi, nhưng tôi không đói|食堂开门了，不过我不饿
-Chúc bạn thi thuận lợi|祝你考试顺利`,
-"3": `Đến ngã tư thì rẽ phải|到十字路口向右转
-Đi thẳng đến điểm đến|直接去目的地
-Vừa hay tôi quen chủ nhà|正好我熟悉房东
-Đang tiến hành tải xuống|正在进行下载
-Dùng phần mềm để thanh toán|用软件支付/用软件结账
-Không chỉ rẻ mà còn tiện|不仅便宜，而且方便
-Quét mã QR để thanh toán|扫码结账/扫码支付
-Đặt vé khi mua sắm|购物时订票
-Gửi chuyển phát nhanh|寄快递
-Tôi không mang tiền mặt|我没带现金
-Hàng mua trên mạng đến rồi|网购的货到了
-Giấy tờ, hồ sơ, v.v.|证件、材料等
-Thậm chí thay đổi cuộc sống|甚至改变生活
-Đừng dùng ngón tay chỉ lung tung|不要用手指乱指
-Việc này ai quản?|这件事谁管？
-Cung cấp thẻ căn cước|提供身份证
-Thông tin cá nhân|个人信息
-Có thể bảo vệ được hay không|能否保护
-Thế là anh ấy đổi mật khẩu|于是他改变了密码
-Đừng tuỳ tiện quét mã|不要随便扫码
-Kĩ thuật mạng|网络技术
-Thủ đoạn phạm pháp luật|违反法律的手段
-Bảo đảm an toàn|保证安全
-Trên mạng cũng đặt được vé|网上也能订票
-Ngã tư phía trước|前面的十字路口
-Rẽ trái ở ngã tư|在十字路口向左转/在十字路口左转
-Liên hệ trực tiếp với chủ nhà|直接给房东打电话
-Tôi không quen xung quanh đây|我对这周围不熟悉
-Anh ấy đang dọn dẹp phòng|他正在收拾房间
-Tải phần mềm này xuống|下载这个软件
-Trả tiền thuê nhà trên mạng|网上支付房租
-Mua sắm trên mạng rất tiện|网上购物很方便
-Đặt một phòng|订一个房间
-Gửi hồ sơ cho trường|给学校寄材料
-Mua hàng qua mạng rất rẻ|网购很便宜
-Mật khẩu của tôi là gì?|我的密码是什么？
-Bảo vệ thông tin cá nhân|保护个人信息
-Pháp luật bảo vệ chủ nhà|法律保护房东
-Nhà trường cung cấp học bổng|学校提供奖学金
-Kĩ thuật thay đổi cuộc sống|技术改变生活`,
-"4": `Ồ, xe dừng rồi|啊，车停了
-Nộp tiền thuê nhà và các khoản phí|交房租和费用
-Tín hiệu mạng không tốt|网络信号不好
-Cảm ơn bạn đã liên hệ với tôi|感谢你联系我
-Phương thức liên hệ|联系方式
-Đừng khách sáo|别客气/不要客气/不客气
-Còn lại một ít thức ăn|剩下一些食物
-Xách một cái túi nặng|提着一个很重的袋子/提一个很重的袋子
-Coi như xong, lần sau hẵng nói|算了，下次再说
-Giúp đỡ lẫn nhau giữa bạn học|同学之间互相帮助
-Làm phiền bạn rồi, vất vả quá|辛苦你了
-Khoảng cách đi lại không xa|出行距离不远
-Thường thường vừa rẻ vừa tiện|往往既便宜又方便
-Sạc điện cho xe điện|给电动车充电
-Tốc độ rất nhanh|速度很快
-Xe điện rất thịnh hành|电动车很流行
-Tiết kiệm sức lại tiết kiệm tiền|省力气又省钱
-Hành khách mua vé|乘客购买车票
-Bữa sáng miễn phí|免费早餐
-Bây giờ đi vẫn kịp|现在去还来得及
-Tiện thể mua ít hoa tươi|顺便买点鲜花/顺便买些鲜花/顺便买一些鲜花
-Tâm trạng càng vui vẻ|心情更加愉快
-Xin dừng ở đây|请在这儿停一下/请在这里停一下
-Nộp đơn xin|交申请
-Phí chuyển phát nhanh|快递费
-Điện thoại không có tín hiệu|手机没有信号
-Cảm ơn chủ nhà đã giúp đỡ|感谢房东的帮助
-Thay đổi cách thanh toán|改变支付方式
-Chỉ còn lại một ngày|只剩下一天了/只剩一天了
-Cái túi này không nặng|这个袋子不重
-Hơn nữa giá cũng không rẻ|再说价格也不便宜
-Vất vả quá, nghỉ một chút đi|辛苦了，休息一下吧
-Giữ khoảng cách|保持距离
-Mua hàng trên mạng rất thịnh hành|网购很流行
-Đi xe điện đến trường|骑电动车去学校
-Sạc điện miễn phí|免费充电
-Mua thức ăn|购买食物
-Tôi quên mua bữa sáng rồi|我忘了买早餐了/我忘记买早餐了
-Không kịp ăn bữa sáng|来不及吃早餐
-Tâm trạng của hành khách|乘客的心情`,
-"5": `Ít nhất phải nấu mười phút|至少要煮十分钟
-Chuyên đi ăn món Trung Quốc|专门去吃中餐
-Món này nhiều dầu quá|这道菜油太多了
-Cơm chín rồi|饭熟了/米饭熟了
-Rót cho khách một cốc trà|给客人倒一杯茶
-Ớt này cay quá|这个辣椒太辣了
-Bạn có dám ăn cá nấu cay không?|你敢吃水煮鱼吗？
-Bụng tôi đói rồi|我肚子饿了
-Thứ tự giống nhau|顺序相同/顺序是相同的
-Đủ rồi|够了
-Tiền mặt không đủ|现金不够
-Đạt được yêu cầu|达到要求
-Tụ họp ăn bữa trưa|聚在一起吃午餐
-Canh nguội rồi|汤凉了
-Vừa chua vừa mặn|又酸又咸
-Mỗi người tự trả tiền|各付各的
-Tuỳ ý một chút, đừng khách sáo|随意一点，别客气/随便一点，别客气
-Buổi tụ họp ăn uống chính thức|正式的聚餐
-Người bình thường|普通人
-Coi trọng việc sắp xếp chỗ ngồi|重视座位安排
-Sắp xếp theo tuổi|按照年龄安排
-Ngồi đối diện chủ nhà|面对主人坐
-Đợi đến khi khách đến đông đủ|等客人到齐
-Tôn trọng lẫn nhau|互相尊重
-Đợi ít nhất nửa tiếng|至少等半个小时/至少等半小时
-Trứng gà luộc chín rồi|鸡蛋煮熟了
-Đừng cho quá nhiều dầu|别放太多油/不要放太多油
-Rót một ít dầu|倒一点儿油/倒一点油
-Tôi không dám ăn ớt|我不敢吃辣椒
-Cá nấu dầu cay rất cay|水煮鱼很辣
-Đau bụng rồi|肚子疼了
-Món ăn hơi mặn|菜有点儿咸/菜有点咸
-Món này nguội rồi|这道菜凉了
-Uống một bát canh|喝一碗汤
-Nhà ăn cung cấp bữa trưa|食堂提供午餐
-Hôm nay tôi trả tiền|今天我付钱/今天我付
-Chỗ ngồi không đủ|座位不够
-Chủ nhà rất khách sáo|主人很客气
-Tuổi không giống nhau|年龄不相同/年龄不同
-Đối diện với áp lực|面对压力`,
-"6": `Anh ấy ho dữ dội|他咳嗽得很厉害/他咳得很厉害
-Bệnh rất nghiêm trọng|病得很严重
-Mau đi cùng anh ấy đến bệnh viện|赶快陪他去医院
-Y tá làm phiên dịch cho tôi|护士给我翻译
-Giới tính và quốc tịch trên biểu mẫu|表上的性别和国籍
-Địa chỉ gia đình|家庭地址
-Xếp hàng lấy số ở đại sảnh|在大厅排队挂号
-Thỉnh thoảng ra mồ hôi khắp người|偶尔出一身汗
-Kết quả kiểm tra|检查结果
-Tính quan trọng|重要性
-Hạ nhiệt độ cơ thể|降体温
-Không chỉ uống thuốc còn phải tiêm|不光要吃药，还要打针
-Uống thuốc đúng giờ rất hiệu quả|按时吃药很有效
-Sau khi tỉnh dậy cảm thấy khó chịu|醒了以后感觉很难受
-Chỗ ngồi hơi thấp|座位有点低/座位有点儿低
-Điện thoại không liên lạc được|电话打不通
-Quá trình điều trị|治疗过程
-Một bộ phim|一部电影
-Tình hình thu phí|收费情况
-Đi ngủ sớm để hôm sau có tinh thần|早点睡，第二天好有精神
-Bước đầu tiên là lấy số|第一步是挂号
-Tôi ho rồi|我咳嗽了
-Cảm cúm rất dữ|感冒很厉害
-Tình hình nghiêm trọng|情况严重
-Gọi điện cho y tá ngay|赶快给护士打电话
-Tôi đi xếp hàng cùng bạn|我陪你去排队
-Làm phiên dịch viên|当翻译
-Điền biểu mẫu này|填这张表/填一下这张表
-Cung cấp địa chỉ và số điện thoại|提供地址和电话号码
-Đại sảnh bệnh viện|医院大厅
-Thỉnh thoảng ăn cay|偶尔吃辣的
-Khắp người khó chịu|全身难受
-Có kết quả rồi|有结果了/结果出来了
-Nhiệt độ cơ thể đã hạ|体温降了/体温下降了
-Đừng chỉ ăn thịt|别光吃肉/不要光吃肉
-Đến đúng giờ|按时到达
-Anh ấy tỉnh rồi|他醒了
-Cảm thấy rất tốt|感觉很好
-Phương pháp điều trị này rất hiệu quả|这种治疗方法很有效
-Chi phí thấp|费用低`,
-"7": `Làm phiền một chút|打扰一下
-Điều tra thị trường|市场调查
-Sửa nội dung kế hoạch|改计划内容
-Cẩn thận tỉ mỉ với khách hàng|对客户很细心
-Ý kiến thật sự của anh ấy|他真正的想法
-Hoàn thành nhiệm vụ kịp thời|及时完成任务
-Kinh nghiệm đi công tác|出差经验
-Phỏng vấn khách hàng|采访客户
-Cách nhìn về sản phẩm|对产品的看法
-Thông báo trước|提前通知
-Họp trước nửa tiếng|提前半个小时开会/提前半小时开会
-Để tiện liên hệ|便于联系
-Đã đến rồi thì cùng bàn đi|既然来了，就一起谈吧
-Bàn một vụ làm ăn|谈一笔生意
-Gặp khó khăn|遇到困难
-Ưu điểm và khuyết điểm|优点和缺点
-Hiệu quả thực tế|实际效果
-Một công việc (dùng lượng từ "phần")|一份工作
-Tích lũy kinh nghiệm xã hội|积累社会经验
-Làm cho khách hàng hài lòng|使客户满意
-Bước vào xã hội|进入社会
-Nền tảng quản lí|管理基础
-Nâng cao năng lực từ nay về sau|今后提高能力
-Ngay lập tức hiểu ngay điểm này|一下就明白了这一点
-Xin lỗi đã làm phiền bạn|不好意思，打扰你了
-Kế hoạch của thị trường quốc tế|国际市场计划
-Kết quả điều tra|调查结果
-Sửa mật khẩu|改密码
-Y tá rất tỉ mỉ|护士很细心
-Khách hàng đang xếp hàng|客户正在排队
-Tôi có một ý tưởng|我有一个想法
-Nhiệm vụ rất nặng|任务很重
-Anh ấy đi công tác rồi|他出差了
-Sản phẩm mới rất thịnh hành|新产品很流行
-Nộp hồ sơ trước hạn|提前交材料
-Đã ốm thì nghỉ ngơi đi|既然病了，就休息吧
-Việc làm ăn khó khăn|生意很难做
-Một khoản tiền|一笔钱
-Khuyết điểm của kế hoạch này|这个计划的缺点
-Năng lực quản lí|管理能力`,
-"8": `Đừng hồi hộp, thư giãn đi|别紧张，放松一下/不要紧张，放松一下
-Ơ, sao lại là bạn|呀，怎么是你
-Bất kể thế nào cũng phải đi|不管怎么样都要去
-Đi chơi ở ngoại ô là ý kiến hay|去郊区游玩是个好主意
-Đi ra ngoài nhớ đội mũ|外出记得戴帽子
-Dự án này phải làm thêm giờ|这个项目要加班
-Đừng thức đêm, nếu không sẽ ốm|不要熬夜，否则会生病/别熬夜，否则会生病
-Mất việc làm|失去工作
-Đáng để tham quan|值得参观
-Sau khi tạm dừng|暂停之后
-Phong cảnh thiên nhiên xinh đẹp|美丽的大自然风景
-So với hôm qua, hiệu suất giảm xuống|与昨天相比，效率下降了
-Vì thế tôi nhắc anh ấy|因此我提醒他
-Cảnh sắc của thủ đô|首都的景色
-Giao thông khu nội thành|市区交通
-Cảnh đẹp trước mắt|眼前的美景
-Đi xe đến điểm du lịch|乘车去景点/乘坐汽车去景点
-Đi tàu điện ngầm rất tiện|乘坐地铁十分方便/乘坐地铁很方便
-Thực tế là Vạn Lý Trường Thành rất dài|实际上长城很长
-Tham quan Cố Cung|参观故宫
-Trước khi thi rất hồi hộp|考试以前很紧张
-Nghe nhạc để thư giãn|听音乐放松一下
-Bất kể bận thế nào cũng phải ăn sáng|不管多忙都要吃早餐
-Nhà tôi ở ngoại ô|我家在郊区
-Đi ra ngoài chơi|出去游玩
-Tôi có một ý hay|我有个好主意
-Cái mũ này rất đẹp|这顶帽子很漂亮/这个帽子很漂亮
-Hôm nay lại phải tăng ca|今天又要加班
-Thức đêm làm dự án|熬夜做项目
-Mất khách hàng|失去客户
-Việc này đáng để nghiên cứu|这件事值得研究
-Tạm dừng một chút|暂停一下
-Một tuần sau đó|一个星期之后/一周之后
-Hiệu suất làm việc rất cao|工作效率很高
-Gọi điện nhắc tôi|打电话提醒我
-So với trước đây|与以前相比
-Thiên nhiên rất đẹp|大自然很美丽
-Thủ đô của Trung Quốc|中国的首都
-Giao thông rất thuận tiện|交通十分便利/交通很方便
-Đi xe điện đến nội thành|骑电动车去市区`,
-"9": `Chúc bạn hạnh phúc|祝你幸福
-Sô-cô-la làm cô ấy xúc động|巧克力让她很感动
-Vừa lãng mạn vừa hài hước|又浪漫又幽默
-Kiên nhẫn thu hút khách hàng|耐心地吸引客户
-Bỏ lỡ cơ hội lúc đó|错过当时的机会
-Anh ấy thật may mắn|他很幸运
-Mặc dù tính cách khác nhau|尽管性格不同
-Trách nhiệm chung|共同的责任
-Hiểu và ủng hộ lẫn nhau|相互理解和支持/互相理解和支持
-Ấn tượng rất sâu|印象很深
-Anh ấy thật thà lại cởi mở|他又实在又阳光
-Tích cực và có trách nhiệm|积极负责
-Từ đó nảy sinh tình yêu|从此产生了爱情
-Tình bạn giữa chúng ta|我们之间的友情
-Cuộc đời tốt đẹp và đặc sắc|美好精彩的人生
-Vun đắp tình cảm|经营感情
-Cảm nhận của đối phương|对方的感受
-Đặc biệt là những ngày này|尤其是这些日子
-Tôi trước giờ chưa từng quên việc này|我从来没忘记此事/我从来没有忘记此事
-Ăn sô-cô-la|吃巧克力
-Câu chuyện này rất cảm động|这个故事很感动人/这个故事很感人
-Anh ấy rất lãng mạn|他很浪漫
-Giáo viên rất hài hước|老师很幽默
-Kiên nhẫn giải thích|耐心解释
-Phong cảnh thu hút tôi|风景吸引了我
-Lúc đó tôi không biết|当时我不知道
-Đừng bỏ lỡ|不要错过/别错过
-Cuộc sống hạnh phúc|幸福的生活
-Tính cách của anh ấy rất tốt|他的性格很好
-Đây là trách nhiệm của tôi|这是我的责任
-Cảm ơn sự ủng hộ của bạn|感谢你的支持
-Ấn tượng đầu tiên|第一印象
-Anh ấy làm việc rất có trách nhiệm|他工作很负责
-Thái độ tích cực|积极的态度
-Giữa bạn bè|朋友之间
-Vun đắp tình bạn|经营友情
-Hiểu cảm nhận của người khác|理解别人的感受
-Cuộc đời đặc sắc|精彩的人生
-Tôi trước giờ chưa đến Vạn Lý Trường Thành|我从来没去过长城
-Anh ấy đặc biệt thích leo núi|他尤其喜欢爬山`,
-"10": `Chàng trai này từ đó về sau rất hối hận|这个小伙子从此很后悔
-Nhiệt độ không khí âm mười độ|气温零下十度
-Lạnh cóng không chịu được|冻得受不了
-Đúng vậy, nhiệt độ rất thấp|就是，温度很低
-Sự khác biệt rất lớn|差别很大
-Áo quần dày và ấm|衣服又厚又暖和
-Nghỉ đông đi chơi|寒假去游玩
-Thấp hơn không độ C|低于零摄氏度
-Tổ chức các loại hoạt động|举办各种活动
-Thực vật cách đây mười ki-lô-mét|十公里外的植物
-Khí hậu ấm áp, ngoài ra phong cảnh đẹp|气候暖和，此外风景很美
-Phương ngữ khá khó, còn tiếng phổ thông dễ|方言较难，而普通话很容易
-Sử dụng tiếng phổ thông|使用普通话
-Gây ra hiểu lầm|引起误会
-Bạn thân mến|亲爱的朋友
-Một lần nữa triển khai hoạt động bảo vệ môi trường|再次开展环保活动
-Đi lại xanh|绿色出行
-Từ chối lãng phí, tiết kiệm tài nguyên|拒绝浪费，节约资源
-Ăn sạch cơm|把饭吃光
-Phân loại rác sinh hoạt hằng ngày|日常垃圾分类
-Chàng trai này rất cao|这个小伙子很高
-Hôm nay nhiệt độ là hai mươi độ|今天气温二十度
-Bên ngoài lạnh quá|外面冻死了/外面太冷了
-Bây giờ hối hận cũng không kịp|现在后悔也来不及了
-Nhiệt độ trong phòng|房间里的温度
-Văn hoá khác biệt|文化差别
-Quyển sách này rất dày|这本书很厚
-Kỳ nghỉ đông bạn định làm gì?|寒假你打算做什么？
-Hôm nay rất ấm áp|今天很暖和
-Trường tổ chức hoạt động giao lưu|学校举办交流活动
-Các loại thực vật|各种植物
-Cách đây còn năm ki-lô-mét|离这儿还有五公里/离这里还有五公里
-Khí hậu nơi đây rất tốt|这里的气候很好
-Anh ấy nói phương ngữ|他说方言
-Tiếng phổ thông của bạn rất chuẩn|你的普通话很标准
-Hôm nay khá lạnh|今天较冷/今天比较冷
-Cách sử dụng|使用方法
-Một lần nữa cảm ơn bạn|再次感谢你
-Từ chối túi ni lông|拒绝塑料袋
-Tiết kiệm nước|节约用水`
+"1": `Tôi đến đại sứ quán [tiện thể~顺便~shùnbiàn] xin visa|我顺便去大使馆申请签证|Wǒ shùn biàn qù dà shǐ guǎn shēn qǐng qiān zhèng
+Cô ấy đã nhận được thông báo nhập học|她收到了入学通知|Tā shōudào le rùxué tōngzhī
+Hãy [sắp xếp~收拾~shōushi] giấy tờ của bạn|收拾一下你的证件|Shōu shí yī xià nǐ de zhèng jiàn
+Hồ sơ của tôi vẫn chưa chuẩn bị xong|我的材料还没准备好|Wǒ de cáiliào hái méi zhǔnbèi hǎo
+Tôi phải [tìm~查找~cházhǎo] thẻ sinh viên|我要查找学生证|Wǒ yào chá zhǎo xué shēng zhèng
+Không có bất kì vấn đề gì|没有任何问题|Méiyǒu rènhé wèntí
+Cơm ở nhà ăn vừa [bình dân~普通~pǔtōng] vừa ngon|食堂的饭又普通又好吃|Shí táng de fàn yòu pǔ tōng yòu hǎo chī
+Phía sau trường có một ngọn núi|学校后面有一座山|Xuéxiào hòumiàn yǒu yí zuò shān
+Anh ấy [thuận lợi~顺利~shùnlì] giành được học bổng|他顺利获得了奖学金|Tā shùn lì huò dé le jiǎng xué jīn
+Thầy giáo rất [coi trọng~重视~zhòngshì] biểu hiện của tôi|老师很重视我的表现|Lǎo shī hěn zhòng shì wǒ de biǎo xiàn
+Nếu bạn có vấn đề thì [liên hệ~联系~liánxì] tôi|要是你有问题就联系我|Yào shì nǐ yǒu wèn tí jiù lián xì wǒ
+[Tiền lương~工资~gōngzī] cao có thể giảm bớt áp lực kinh tế|工资高可以减轻经济压力|Gōng zī gāo kě yǐ jiǎn qīng jīng jì yā lì
+Trước kì thi, chúng tôi động viên nhau cố lên|考试以前，我们互相说加油|Kǎoshì yǐqián, wǒmen hùxiāng shuō jiāyóu
+Cùng với sự thay đổi của [giá cả~价格~jiàgé], áp lực cũng tăng|随着价格的变化，压力也增加了|Suí zhe jià gé de biàn huà yā lì yě zēng jiā le
+Khoá học này [miễn phí~免费~miǎnfèi]|这门课程是免费的|Zhè mén kè chéng shì miǎn fèi de
+Bạn học chuyên ngành gì?|你学什么专业|Nǐ xué shénme zhuānyè
+Sau khi tốt nghiệp đại học, tôi muốn học thạc sĩ|本科毕业以后，我想读硕士|Běnkē bìyè yǐhòu, wǒ xiǎng dú shuòshì
+Chị gái tôi là học viên cao học|我姐姐是研究生|Wǒ jiějie shì yánjiūshēng
+Anh ấy [đề nghị~建议~jiànyì] tôi học tiến sĩ|他建议我读博士|Tā jiàn yì wǒ dú bó shì
+Họ đang nghiên cứu vấn đề [mạng~网络~wǎngluò]|他们在研究网络问题|Tā men zài yán jiū wǎng luò wèn tí
+Trường [sắp xếp~安排~ānpái] rất nhiều hoạt động|学校安排了很多活动|Xué xiào ān pái le hěn duō huó dòng
+Anh ấy thi đỗ, [kết quả~结果~jiéguǒ] rất tốt|他通过了考试，结果很好|Tā tōng guò le kǎo shì jié guǒ hěn hǎo
+Phương thức [liên lạc~联系~liánxì] giao lưu rất nhiều|交流的联系方式很多|Jiāo liú de lián xì fāng shì hěn duō
+Bạn đã thích ứng với [tình hình~情况~qíngkuàng] ở đây chưa?|你适应这里的情况了吗|Nǐ shì yìng zhè lǐ de qíng kuàng le ma
+Tương lai bạn muốn làm [phiên dịch~翻译~fānyì] không?|你将来想当翻译吗|Nǐ jiāng lái xiǎng dāng fān yì ma
+Đây là một trường đại học quốc tế|这是一所国际大学|Zhè shì yì suǒ guójì dàxué
+Mẹ tôi muốn tôi làm [bác sĩ~医生~yīshēng]|妈妈希望我当医生/妈妈想让我当医生|Māma xīwàng wǒ dāng yīshēng
+Chúng ta nên [tôn trọng~尊重~zūnzhòng] giáo dục|我们应该尊重教育|Wǒ men yīng gāi zūn zhòng jiào yù
+Chúng tôi đã trở thành bạn tốt|我们成为了好朋友|Wǒmen chéngwéi le hǎo péngyou
+Giáo viên này rất [vất vả~辛苦~xīnkǔ]|这位教师很辛苦|Zhè wèi jiào shī hěn xīn kǔ
+Anh ấy làm việc ở một công ty thương mại|他在一家贸易公司工作|Tā zài yì jiā màoyì gōngsī gōngzuò
+Về phương diện [kĩ thuật~技术~jìshù] này, tôi không hiểu|在技术这方面，我不懂|Zài jì shù zhè fāng miàn wǒ bù dǒng
+Lên mạng [xem~查看~chákàn] thông tin có thể có thêm kiến thức|上网查看信息可以增加知识|Shàng wǎng chá kàn xìn xī kě yǐ zēng jiā zhī shí
+Mặt khác, chúng ta cũng phải [bảo vệ~保护~bǎohù] bản thân|另一方面，我们也要保护自己|Lìng yì fāng miàn wǒ men yě yào bǎo hù zì jǐ
+Giấy nhập học và visa tôi đều nhận được rồi|入学通知和签证我都收到了|Rùxué tōngzhī hé qiānzhèng wǒ dōu shōudào le
+Xin học bổng cần những hồ sơ gì?|申请奖学金需要什么材料|Shēnqǐng jiǎngxuéjīn xūyào shénme cáiliào
+Bất kì ai cũng có thể tham gia hoạt động này|任何人都可以参加这个活动|Rènhé rén dōu kěyǐ cānjiā zhège huódòng
+Chuyên ngành đại học của tôi là thương mại quốc tế|我的本科专业是国际贸易|Wǒ de běnkē zhuānyè shì guójì màoyì
+Thông qua giao lưu, tôi học được rất nhiều kiến thức|通过交流，我学到了很多知识|Tōngguò jiāoliú, wǒ xuédào le hěn duō zhīshi
+Vận động [đúng giờ~按时~ànshí] giúp giảm áp lực học tập|按时运动可以减轻学习压力|Àn shí yùn dòng kě yǐ jiǎn qīng xué xí yā lì`,
+"2": `Chủ nhà muốn cho sinh viên thuê phòng|房东想把房间出租给学生|Fáng dōng xiǎng bǎ fáng jiān chū zū gěi xué shēng
+Tiền thuê nhà bao gồm phí [mạng~网络~wǎngluò] không?|房租包括网络费吗|Fáng zū bāo kuò wǎng luò fèi ma
+Cuối tuần tôi dọn dẹp phòng khách|周末我收拾客厅|Zhōu mò wǒ shōu shí kè tīng
+Tôi muốn thuê một căn nhà gần trường|我想在学校附近租房子|Wǒ xiǎng zài xué xiào fù jìn zū fáng zi
+Ừ, căn phòng này rất sáng|嗯，这个房间很亮|Ń zhè ge fáng jiān hěn liàng
+Tôi chính là muốn sống một mình|我就是想一个人住|Wǒ jiù shì xiǎng yí gè rén zhù
+Xung quanh nhà trồng rất nhiều [hoa tươi~鲜花~xiānhuā]|房子周围种了很多鲜花|Fáng zi zhōu wéi zhǒng le hěn duō xiān huā
+Căn nhà này không tệ, có điều hơi xa|这个房子不错，不过有点儿远|Zhè ge fáng zi bù cuò bù guò yǒu diǎn ér yuǎn
+Sau khi tốt nghiệp tôi muốn tìm việc|毕业以后我想找工作|Bì yè yǐ hòu wǒ xiǎng zhǎo gōng zuò
+E rằng hôm nay không [kịp~来得及~láidejí] rồi|今天恐怕来不及了|Jīn tiān kǒng pà lái bù jí le
+Con phố này rất náo nhiệt|这条街很热闹|Zhè tiáo jiē hěn rè nào
+Ngày dọn vào ở, tôi rất [vui~愉快~yúkuài]|入住那天，我很愉快|Rù zhù nà tiān wǒ hěn yú kuài
+Cô ấy viết nhật kí mỗi ngày|她每天写日记|Tā měi tiān xiě rì jì
+Chúc bạn mọi việc thuận lợi|祝你一切顺利|Zhù nǐ yī qiè shùn lì
+Căn nhà này cũng không đắt|这个房子并不贵|Zhè ge fáng zi bìng bù guì
+Phòng khách có một cái tivi|客厅里有一台电视|Kè tīng lǐ yǒu yī tái diàn shì
+Nhà bếp rất sạch|厨房很干净|Chú fáng hěn gān jìng
+Bình thường tôi tự nấu ăn|平常我自己做饭|Píng cháng wǒ zì jǐ zuò fàn
+Tôi về cơ bản đã [thích ứng~适应~shìyìng] rồi|我基本上适应了|Wǒ jī běn shàng shì yìng le
+Cả buổi chiều anh ấy đều ở nhà|他整个下午都在家|Tā zhěng gè xià wǔ dōu zài jiā
+Đây là khăn mặt [mua trên mạng~网购~wǎnggòu]|这是网购的毛巾|Zhè shì wǎng gòu de máo jīn
+Bạn có thể cho tôi một lời khuyên không?|你能给我一个建议吗|Nǐ néng gěi wǒ yí gè jiàn yì ma
+Tôi lên mạng xem thông tin cho thuê nhà|我上网查看租房信息|Wǒ shàng wǎng chá kàn zū fáng xìn xī
+Cô ấy đang tra địa chỉ chủ nhà|她在查找房东的地址|Tā zài chá zhǎo fáng dōng de dì zhǐ
+Tôi nhận điện thoại, tiếp đó ra ngoài|我接了电话，接着出门了|Wǒ jiē le diàn huà jiē zhe chū mén le
+Vừa đi học đồng thời vừa đi làm|上学的同时打工|Shàng xué de tóng shí dǎ gōng
+Vị trí căn nhà này rất tốt|这个房子的位置很好|Zhè ge fáng zi de wèi zhì hěn hǎo
+Giá hợp lí thì ký hợp đồng [chính thức~正式~zhèngshì]|价格合适就签正式合同|Jià gé hé shì jiù qiān zhèng shì hé tóng
+Căn phòng này rất lí tưởng|这个房间很理想|Zhè ge fáng jiān hěn lǐ xiǎng
+Do trời mưa, tôi không đi|由于下雨，我没去|Yóu yú xià yǔ wǒ méi qù
+Lương của anh ấy không cao|他的工资不高|Tā de gōng zī bù gāo
+Sống ở đây rất có cảm giác an toàn|住在这里很有安全感|Zhù zài zhè lǐ hěn yǒu ān quán gǎn
+Phòng khách vừa to vừa sáng|客厅又大又亮|Kè tīng yòu dà yòu liàng
+Mỗi tháng tôi phải trả tiền thuê nhà|我每个月都要交房租|Wǒ měi gè yuè dōu yào jiāo fáng zū
+Chủ nhà đang dọn nhà bếp|房东在收拾厨房|Fáng dōng zài shōu shí chú fáng
+Giá cả xung quanh đây thế nào?|这周围的价格怎么样|Zhè zhōu wéi de jià gé zěn me yàng
+Tôi muốn thuê căn phòng này, có điều tiền thuê hơi đắt|我想租这个房间，不过房租有点儿贵|Wǒ xiǎng zū zhè ge fáng jiān bù guò fáng zū yǒu diǎn ér guì
+Sau khi tốt nghiệp, lương của tôi không cao|毕业以后，我的工资不高|Bì yè yǐ hòu wǒ de gōng zī bù gāo
+Tôi e rằng anh ấy không đến|恐怕他不来了|Kǒng pà tā bù lái le
+Chúc bạn thi thuận lợi|祝你考试顺利|Zhù nǐ kǎo shì shùn lì`,
+"3": `Đến ngã tư thì rẽ phải|到十字路口向右转|Dào shí zì lù kǒu xiàng yòu zhuǎn
+Chúng ta đi thẳng đến nhà ăn đi|我们直接去食堂吧|Wǒ men zhí jiē qù shí táng ba
+Vừa hay tôi rất quen thuộc nơi này|正好我很熟悉这里|Zhèng hǎo wǒ hěn shú xī zhè lǐ
+Tôi đang tải phần mềm xuống|我正在下载软件|Wǒ zhèng zài xià zài ruǎn jiàn
+Điểm đến của chúng ta là đâu?|我们的目的地是哪儿|Wǒ men de mù dì dì shì nǎ ér
+Công việc đang được tiến hành|工作正在进行|Gōng zuò zhèng zài jìn xíng
+Bạn có thể thanh toán bằng điện thoại|你可以用手机支付|Nǐ kě yǐ yòng shǒu jī zhī fù
+Không chỉ [miễn phí~免费~miǎnfèi] mà còn rất tiện|不仅免费，而且很方便|Bù jǐn miǎn fèi ér qiě hěn fāng biàn
+Quét mã là có thể thanh toán|扫码就可以结账|Sǎo mǎ jiù kě yǐ jié zhàng
+Tôi đặt vé máy bay trên mạng|我在网上订机票|Wǒ zài wǎng shàng dìng jī piào
+Mua sắm có thể làm tâm trạng [vui vẻ~愉快~yúkuài]|购物可以让心情愉快|Gòu wù kě yǐ ràng xīn qíng yú kuài
+Tôi đi gửi chuyển phát nhanh, [tiện thể~顺便~shùnbiàn] mua đồ ăn|我去寄快递，顺便买吃的|Wǒ qù jì kuài dì shùn biàn mǎi chī de
+Tôi không mang tiền mặt|我没带现金|Wǒ méi dài xiàn jīn
+Mua hàng trên mạng rất [phổ biến~流行~liúxíng]|网购很流行|Wǎng gòu hěn liú xíng
+Hàng của bạn đến rồi|你的货到了|Nǐ de huò dào le
+Tôi đang đợi xe buýt|我在等公共汽车|Wǒ zài děng gōng gòng qì chē
+Anh ấy bận đến mức thậm chí quên ăn [bữa sáng~早餐~zǎocān]|他忙得甚至忘了吃早餐|Tā máng dé shèn zhì wàng le chī zǎo cān
+Internet đã thay đổi cuộc sống|网络改变了生活|Wǎng luò gǎi biàn le shēng huó
+Đừng dùng ngón tay bấm lung tung|别用手指乱按|Bié yòng shǒu zhǐ luàn àn
+Đừng quản chuyện của người khác|别管别人的事|Bié guǎn bié rén de shì
+Khách sạn cung cấp bữa sáng|酒店提供早餐|Jiǔ diàn tí gōng zǎo cān
+Xin cho xem chứng minh thư của bạn|请出示你的身份证|Qǐng chū shì nǐ de shēn fèn zhèng
+Đây là thông tin cá nhân|这是个人信息|Zhè shì gè rén xìn xī
+Bạn có thể giúp tôi không?|你能否帮助我|Nǐ néng fǒu bāng zhù wǒ
+Chúng ta phải bảo vệ môi trường|我们要保护环境|Wǒ men yào bǎo hù huán jìng
+Trời mưa, thế là tôi ở nhà|下雨了，于是我在家|Xià yǔ le yú shì wǒ zài jiā
+Đừng nói mật khẩu cho người khác|别把密码告诉别人|Bié bǎ mì mǎ gào sù bié rén
+Bạn đến lúc nào cũng được, cứ tuỳ ý|你随便什么时候来都行|Nǐ suí biàn shén me shí hòu lái dōu xíng
+Kĩ thuật này rất mới|这个技术很新|Zhè ge jì shù hěn xīn
+Pháp luật bảo vệ mọi người|法律保护每个人|Fǎ lǜ bǎo hù měi gè rén
+Đây là một [phương thức~方式~fāngshì] và thủ đoạn mới|这是一种新的方式和手段|Zhè shì yī zhǒng xīn de fāng shì hé shǒu duàn
+Công ty bảo đảm chất lượng|公司保证质量|Gōng sī bǎo zhèng zhì liàng
+Cô ấy không chỉ xinh mà còn rất [kiên nhẫn~耐心~nàixīn]|她不仅漂亮，而且很有耐心|Tā bù jǐn piào liàng ér qiě hěn yǒu nài xīn
+Đi thẳng rồi rẽ trái|一直走然后向左转|Yì zhí zǒu rán hòu xiàng zuǒ zhuǎn
+Vừa hay hôm nay tôi [rảnh~有空~yǒu kòng]|正好今天我有空|Zhèng hǎo jīn tiān wǒ yǒu kòng
+Tôi quét mã để thanh toán|我扫码支付|Wǒ sǎo mǎ zhī fù
+Đặt vé trước sẽ rẻ hơn|提前订票会更便宜|Tí qián dìng piào huì gèng pián yi
+Chuyển phát nhanh của bạn được gửi đến trường rồi|你的快递寄到学校了|Nǐ de kuài dì jì dào xué xiào le
+Đồ mua trên mạng đôi khi phải đợi rất lâu|网购的东西有时候要等很久|Wǎng gòu de dōng xī yǒu shí hòu yào děng hěn jiǔ
+Phần mềm này có thể bảo vệ thông tin cá nhân|这个软件能保护个人信息|Zhè ge ruǎn jiàn néng bǎo hù gè rén xìn xī`,
+"4": `Ôi, điện thoại của tôi hết pin rồi|啊，我的手机没电了|A wǒ de shǒu jī méi diàn le
+Xe buýt dừng rồi|公共汽车停了|Gōng gòng qì chē tíng le
+Tôi phải nộp tiền điện thoại|我要交电话费|Wǒ yào jiāo diàn huà fèi
+Ở đây tín hiệu không tốt|这里信号不好|Zhè lǐ xìn hào bù hǎo
+Rất cảm ơn sự giúp đỡ của bạn|非常感谢你的帮助|Fēi cháng gǎn xiè nǐ de bāng zhù
+Bạn có thể cho tôi phương thức liên lạc không?|你能给我你的联系方式吗|Nǐ néng gěi wǒ nǐ de lián xì fāng shì ma
+Đừng khách sáo, cứ tự nhiên như ở nhà|别客气，就像在家一样|Bié kè qì jiù xiàng zài jiā yī yàng
+Chỉ còn thừa một chỗ ngồi|只剩一个座位了|Zhǐ shèng yí gè zuò wèi le
+Tôi giúp bạn xách túi|我帮你提袋子|Wǒ bāng nǐ tí dài zi
+Cái túi này nặng quá|这个袋子太重了|Zhè ge dài zi tài zhòng le
+Bạn tính xem tổng cộng bao nhiêu tiền|你算一下一共多少钱|Nǐ suàn yī xià yī gòng duō shǎo qián
+Chuyện này ngày mai hãy nói|这件事明天再说|Zhè jiàn shì míng tiān zài shuō
+Giữa bạn bè phải tôn trọng [lẫn nhau~互相~hùxiāng]|朋友之间要互相尊重|Péng yǒu zhī jiān yào hù xiāng zūn zhòng
+Hôm nay bạn vất vả rồi|今天你辛苦了|Jīn tiān nǐ xīn kǔ le
+Đi lại bằng tàu điện ngầm rất tiện|坐地铁出行很方便|Zuò dì tiě chū xíng hěn fāng biàn
+Khoảng cách từ đây đến trường không xa|这里到学校的距离不远|Zhè lǐ dào xué xiào de jù lí bù yuǎn
+Người [chính thức~正式~zhèngshì] đi làm thường ngủ rất muộn|正式上班的人往往睡得很晚|Zhèng shì shàng bān de rén wǎng wǎng shuì dé hěn wǎn
+Đi xe điện vừa rẻ vừa tiện|骑电动车既便宜又方便|Qí diàn dòng chē jì pián yi yòu fāng biàn
+Tốc độ của xe này rất nhanh|这个车的速度很快|Zhè ge chē de sù dù hěn kuài
+Tôi cần sạc điện cho điện thoại|我需要给手机充电|Wǒ xū yào gěi shǒu jī chōng diàn
+Bài hát này đang rất thịnh hành|这首歌现在很流行|Zhè shǒu gē xiàn zài hěn liú xíng
+Làm vậy vừa tiết kiệm tiền vừa đỡ tốn sức|这样做既省钱又省力气|Zhè yàng zuò jì shěng qián yòu shěng lì qì
+Hành khách xin chú ý an toàn|乘客请注意安全|Chéng kè qǐng zhù yì ān quán
+Tôi đi siêu thị mua thực phẩm|我去超市购买食物|Wǒ qù chāo shì gòu mǎi shí wù
+Khách sạn có bữa sáng miễn phí|酒店有免费早餐|Jiǔ diàn yǒu miǎn fèi zǎo cān
+Bây giờ đi vẫn còn kịp|现在去还来得及|Xiàn zài qù hái lái de jí
+Tôi mua hoa tươi tặng [chủ nhà~主人~zhǔrén]|我买鲜花送给主人|Wǒ mǎi xiān huā sòng gěi zhǔ rén
+Tiện thể giúp tôi mua ít [đồ ăn cay~辣的菜~là de cài]|顺便帮我买点儿辣的菜|Shùn biàn bāng wǒ mǎi diǎn ér là de cài
+Tâm trạng của tôi càng vui vẻ hơn|我的心情更加愉快了|Wǒ de xīn qíng gèng jiā yú kuài le
+Điện thoại sạc đầy rất nhanh|手机充电速度很快|Shǒu jī chōng diàn sù dù hěn kuài
+Chúng tôi giữ liên lạc với nhau|我们互相联系|Wǒ men hù xiāng lián xì
+Anh ấy không còn sức nữa|他没有力气了|Tā méi yǒu lì qì le
+Hôm nay tâm trạng tôi rất tốt|今天我的心情很好|Jīn tiān wǒ de xīn qíng hěn hǎo
+Mua vé không cần trả phí dịch vụ|买票不用交服务费|Mǎi piào bù yòng jiāo fú wù fèi
+Đường quá xa, chúng ta tính cách khác đi|路太远了，我们再说吧|Lù tài yuǎn le wǒ men zài shuō ba
+Giữa chúng tôi không cần khách sáo|我们之间不用客气|Wǒ men zhī jiān bù yòng kè qì
+Anh ấy xách rất nhiều thức ăn|他提着很多食物|Tā tí zhe hěn duō shí wù
+Ở ngã tư phải dừng xe|到十字路口要停车|Dào shí zì lù kǒu yào tíng chē
+Tiết kiệm được thời gian, lại [an toàn~安全~ān quán]|既省时间又安全|Jì shěng shí jiān yòu ān quán
+Còn lại rất nhiều cơm|剩了很多饭|Shèng le hěn duō fàn`,
+"5": `Mỗi ngày ít nhất phải uống tám cốc nước|每天至少要喝八杯水|Měi tiān zhì shǎo yào hē bā bēi shuǐ
+Tôi thích ăn món Trung Quốc|我喜欢吃中餐|Wǒ xǐ huān chī zhōng cān
+Tôi đến đây [chuyên~专门~zhuānmén] để thăm bạn|我是专门来看你的|Wǒ shì zhuān mén lái kàn nǐ de
+Sủi cảo luộc xong rồi|饺子煮好了|Jiǎo zi zhǔ hǎo le
+Món này nhiều dầu quá|这个菜油太多了|Zhè ge cài yóu tài duō le
+Đây là một món ăn đạo Tứ Xuyên chính gốc|这是一道地道的四川菜|Zhè shì yī dào dì dào de sì chuān cài
+Đổ một ít nước vào nồi|往锅里倒一点儿水|Wǎng guō lǐ dào yì diǎn ér shuǐ
+Thịt đã chín chưa?|肉熟了吗|Ròu shú le ma
+Bạn ăn được ớt không?|你能吃辣椒吗|Nǐ néng chī là jiāo ma
+Tôi không ăn được cay|我不能吃辣|Wǒ bù néng chī là
+Thịt cá luộc cay rất ngon|水煮鱼很好吃|Shuǐ zhǔ yú hěn hǎo chī
+Anh ấy không dám ăn|他不敢吃|Tā bù gǎn chī
+Bụng tôi hơi đau|我肚子有点儿疼|Wǒ dǔ zi yǒu diǎn ér téng
+Thứ tự gọi món không quan trọng|点菜的顺序不重要|Diǎn cài de shùn xù bú zhòng yào
+Khẩu vị của chúng tôi giống nhau|我们的口味相同|Wǒ men de kǒu wèi xiāng tóng
+Thức ăn đủ chưa? Không đủ thì gọi thêm|菜够了吗？不够再点|Cài gòu le ma bù gòu zài diǎn
+Trình độ của anh ấy đạt yêu cầu rồi|他的水平达到要求了|Tā de shuǐ píng dá dào yāo qiú le
+Cuối tuần chúng tôi tụ họp ăn trưa|周末我们聚在一起吃午餐|Zhōu mò wǒ men jù zài yì qǐ chī wǔ cān
+Canh này vừa mặn vừa chua|这个汤又咸又酸|Zhè ge tāng yòu xián yòu suān
+Món nguội này [rất~十分~shífēn] ngon|这个凉菜十分好吃|Zhè ge liáng cài shí fēn hǎo chī
+Chúng ta ai trả phần nấy|我们各付各的|Wǒ men gè fù gè de
+Liên hoan công ty tối nay, ăn mặc tuỳ ý|今晚公司聚餐，穿得随意一点儿|Jīn wǎn gōng sī jù cān chuān dé suí yì yì diǎn ér
+Đây là bữa tiệc chính thức, không phải bữa cơm bình thường|这是正式聚餐，不是普通吃饭|Zhè shì zhèng shì jù cān bú shì pǔ tōng chī fàn
+Người Trung Quốc rất coi trọng chỗ ngồi|中国人很重视座位|Zhōng guó rén hěn zhòng shì zuò wèi
+Chỗ ngồi được sắp xếp theo tuổi tác|座位按照年龄安排|Zuò wèi àn zhào nián líng ān pái
+Chủ nhà ngồi đối diện cửa|主人坐在面对门的位置|Zhǔ rén zuò zài miàn duì mén de wèi zhì
+Đợi mọi người đến rồi hãy ăn, đó là tôn trọng|等大家来了再吃，这是尊重|Děng dà jiā lái le zài chī zhè shì zūn zhòng
+Nhà hàng này chuyên làm món cay|这家饭馆专门做辣菜|Zhè jiā fàn guǎn zhuān mén zuò là cài
+Canh nguội rồi, hâm lại đi|汤凉了，热一下吧|Tāng liáng le rè yī xià ba
+Bạn ít nhất ăn một chút gì đi|你至少吃一点儿东西吧|Nǐ zhì shǎo chī yì diǎn ér dōng xī ba
+Anh ấy rót cho tôi một cốc trà|他给我倒了一杯茶|Tā gěi wǒ dào le yī bēi chá
+Đừng cho quá nhiều dầu|别放太多油|Bié fàng tài duō yóu
+Bạn dám thử món này không?|你敢尝尝这道菜吗|Nǐ gǎn cháng cháng zhè dào cài ma
+Bữa trưa ăn gì tuỳ bạn|午餐吃什么随意|Wǔ cān chī shén me suí yì
+Đến trước đối mặt với [khó khăn~困难~kùnnan] cũng không sợ|面对困难也不怕|Miàn duì kùn nán yě bù pà
+Cá chín rồi, ăn lúc còn nóng|鱼熟了，趁热吃|Yú shú le chèn rè chī
+Đĩa này chua quá|这盘菜太酸了|Zhè pán cài tài suān le
+Muối đủ rồi, đừng cho nữa|盐够了，别再放了|Yán gòu le bié zài fàng le
+Chúng tôi mỗi người gọi một món|我们各点一道菜|Wǒ men gè diǎn yī dào cài
+Tôi đói bụng rồi|我肚子饿了|Wǒ dù zi è le`,
+"6": `Gần đây tôi cứ ho|最近我一直咳嗽|Zuì jìn wǒ yì zhí ké sòu
+Anh ấy ho suốt cả đêm|他咳了一个晚上|Tā ké le yí gè wǎn shàng
+Bệnh của bạn rất nghiêm trọng, đừng [thức khuya~熬夜~áoyè]|你的病很严重，别熬夜了|Nǐ de bìng hěn yán zhòng bié áo yè le
+Trời mưa to ghê quá|雨下得很厉害|Yǔ xià dé hěn lì hài
+Mau đi bệnh viện đi|赶快去医院吧|Gǎn kuài qù yī yuàn ba
+Tôi đi cùng bạn, tiện làm phiên dịch|我陪你去，顺便给你翻译|Wǒ péi nǐ qù shùn biàn gěi nǐ fān yì
+Y tá bảo tôi điền vào tờ phiếu này|护士让我填这张表|Hù shì ràng wǒ tián zhè zhāng biǎo
+Trên phiếu có giới tính và quốc tịch|表上有性别和国籍|Biǎo shàng yǒu xìng bié hé guó jí
+Viết địa chỉ gia đình ở đây|在这儿写家庭地址|Zài zhè ér xiě jiā tíng dì zhǐ
+Đăng ký khám phải xếp hàng|挂号要排队|Guà hào yào pái duì
+Chúng tôi đợi ở đại sảnh|我们在大厅等|Wǒ men zài dà tīng děng
+Tôi thỉnh thoảng mới tập thể dục, sức khoẻ [giảm sút~下降~xiàjiàng]|我偶尔才锻炼身体，结果身体下降了|Wǒ ǒu ěr cái duàn liàn shēn tǐ jié guǒ shēn tǐ xià jiàng le
+Nhiệt độ cơ thể của bạn đã giảm|你的体温降下来了|Nǐ de tǐ wēn jiàng xià lái le
+Uống thuốc không khỏi thì tiêm|吃药没好就打针|Chī yào méi hǎo jiù dǎ zhēn
+Thuốc này rất hiệu quả|这个药很有效|Zhè ge yào hěn yǒu xiào
+Phải uống thuốc đúng giờ|要按时吃药|Yào àn shí chī yào
+Anh ấy đổ rất nhiều mồ hôi|他出了很多汗|Tā chū le hěn duō hàn
+Tỉnh dậy, tôi cảm thấy dễ chịu hơn|醒了以后，我感觉好多了|Xǐng le yǐ hòu wǒ gǎn jué hǎo duō le
+Tôi sốt nhẹ, người khó chịu|我发低烧，身体很难受|Wǒ fā dī shāo shēn tǐ hěn nán shòu
+Qua quá trình điều trị, tình hình tốt dần|通过治疗过程，情况慢慢好了|Tōng guò zhì liáo guò chéng qíng kuàng màn màn hǎo le
+Bộ phận thu phí ở tầng một|收费部在一楼|Shōu fèi bù zài yī lóu
+Bước đầu tiên là đăng ký khám|第一步是挂号|Dì yī bù shì guà hào
+Ánh nắng quá mạnh|阳光太强了|Yáng guāng tài qiáng le
+Đèn sáng quá, [tạm dừng~暂停~zàntíng] một chút|光太亮了，暂停一下|Guāng tài liàng le zàn tíng yī xià
+Kết quả kiểm tra không có vấn đề|检查结果没有问题|Jiǎn chá jié guǒ méi yǒu wèn tí
+Bệnh viện thu phí không cao|医院收费不高|Yī yuàn shōu fèi bù gāo
+Đầu gối tôi đau dữ dội|我的腿疼得厉害|Wǒ de tuǐ téng dé lì hài
+Y tá tiêm cho tôi|护士给我打针|Hù shì gěi wǒ dǎ zhēn
+Bạn cảm thấy thế nào?|你感觉怎么样|Nǐ gǎn jué zěn me yàng
+Anh ấy vẫn chưa tỉnh|他还没醒|Tā hái méi xǐng
+Mẹ đi cùng tôi xếp hàng|妈妈陪我排队|Mā mā péi wǒ pái duì
+Hãy điền quốc tịch vào phiếu|请在表上填国籍|Qǐng zài biǎo shàng tián guó jí
+Cơn sốt đã hạ|烧已经降了|Shāo yǐ jīng jiàng le
+Đừng lo, [nghỉ ngơi~休息~xiū xī] là khỏi|别担心，休息一下就好|Bié dān xīn xiū xī yī xià jiù hǎo
+Mỗi bộ phận đều rất bận|每个部门都很忙|Měi gè bù mén dōu hěn máng
+Quá trình này không khó|这个过程不难|Zhè ge guò chéng bù nán
+Bác sĩ [nhắc~提醒~tíxǐng] tôi phải chú ý thân thể|医生提醒我要注意身体|Yī shēng tí xǐng wǒ yào zhù yì shēn tǐ
+Bệnh đã được chữa khỏi|病治好了|Bìng zhì hǎo le
+Tôi ngủ không được, rất khó chịu|我睡不着，很难受|Wǒ shuì bù zhe hěn nán shòu
+Anh ấy tình hình thế nào?|他的情况怎么样|Tā de qíng kuàng zěn me yàng`,
+"7": `Xin lỗi, làm phiền bạn một chút|不好意思，打扰你一下|Bù hǎo yì sī dǎ rǎo nǐ yī xià
+Công ty đang điều tra thị trường|公司在做市场调查|Gōng sī zài zuò shì chǎng diào chá
+Kế hoạch này cần thay đổi nội dung|这个计划要改内容|Zhè ge jì huà yào gǎi nèi róng
+Cô ấy rất tỉ mỉ|她很细心|Tā hěn xì xīn
+Khách hàng thật sự cần gì?|客户真正需要什么|Kè hù zhēn zhèng xū yào shén me
+Ý tưởng này rất hay|这个想法很好|Zhè ge xiǎng fǎ hěn hǎo
+Tôi phải hoàn thành nhiệm vụ đúng hạn|我要按时完成任务|Wǒ yào àn shí wán chéng rèn wù
+Bạn đến rất kịp thời|你来得很及时|Nǐ lái de hěn jí shí
+Ngày mai anh ấy đi công tác|他明天去出差|Tā míng tiān qù chū chāi
+Tôi không có kinh nghiệm phỏng vấn|我没有采访经验|Wǒ méi yǒu cǎi fǎng jīng yàn
+Bạn có cái nhìn gì về sản phẩm này?|你对这个产品有什么看法|Nǐ duì zhè ge chǎn pǐn yǒu shén me kàn fǎ
+Xin thông báo trước cho tôi|请提前通知我|Qǐng tí qián tōng zhī wǒ
+Để tiện liên lạc, hãy cho tôi số điện thoại|为了便于联系，请给我电话号码|Wèi le biàn yú lián xì qǐng gěi wǒ diàn huà hào mǎ
+Đã đến rồi thì ăn cơm đi|既然来了，就吃饭吧|Jì rán lái le jiù chī fàn ba
+Họ đang bàn một vụ làm ăn|他们在谈一笔生意|Tā men zài tán yī bǐ shēng yì
+Gặp khó khăn đừng từ bỏ|遇到困难不要放弃|Yù dào kùn nán bú yào fàng qì
+Ai cũng có ưu điểm và khuyết điểm|每个人都有优点和缺点|Měi gè rén dōu yǒu yōu diǎn hé quē diǎn
+Hiệu quả thực tế không tốt lắm|实际效果不太好|Shí jì xiào guǒ bù tài hǎo
+Gặp nhau lúc hai giờ|两点见面|Liǎng diǎn jiàn miàn
+Bấm vào đây một chút|点一下这里|Diǎn yī xià zhè lǐ
+Hãy đưa cho tôi một bản|请给我一份|Qǐng gěi wǒ yī fèn
+Kinh nghiệm cần tích luỹ từ từ|经验需要慢慢积累|Jīng yàn xū yào màn màn jī lěi
+Đọc sách giúp người ta tiến bộ|读书使人进步|Dú shū shǐ rén jìn bù
+Sau khi bước vào xã hội, phải học cách quản lý thời gian|进入社会以后，要学会管理时间|Jìn rù shè huì yǐ hòu yào xué huì guǎn lǐ shí jiān
+Nền tảng của anh ấy rất tốt|他的基础很好|Tā de jī chǔ hěn hǎo
+Năng lực của cô ấy rất mạnh|她的能力很强|Tā de néng lì hěn qiáng
+Từ nay về sau tôi sẽ cố gắng|今后我会努力|Jīn hòu wǒ huì nǔ lì
+Công việc này [đáng để~值得~zhídé] làm|这个工作值得做|Zhè ge gōng zuò zhí de zuò
+Tôi phải sửa kế hoạch trước|我要提前改计划|Wǒ yào tí qián gǎi jì huà
+Phỏng vấn khách hàng không dễ|采访客户不容易|Cǎi fǎng kè hù bù róng yì
+Nội dung điều tra rất nhiều|调查内容很多|Diào chá nèi róng hěn duō
+Làm ăn phải chú ý thị trường|做生意要注意市场|Zuò shēng yì yào zhù yì shì chǎng
+Ý tưởng và thực tế khác nhau|想法和实际不一样|Xiǎng fǎ hé shí jì bù yí yàng
+Anh ấy quản lý công ty rất tốt|他把公司管理得很好|Tā bǎ gōng sī guǎn lǐ dé hěn hǎo
+Lúc đi công tác nhớ liên lạc|出差的时候记得联系|Chū chāi de shí hòu jì de lián xì
+Xin [giúp đỡ~帮忙~bāng máng] tôi xem sản phẩm này|请帮忙看一下这个产品|Qǐng bāng máng kàn yī xià zhè ge chǎn pǐn
+Nhiệm vụ này có chút khó khăn|这个任务有点儿困难|Zhè ge rèn wù yǒu diǎn ér kùn nán
+Khuyết điểm của tôi là không đủ cẩn thận|我的缺点是不够细心|Wǒ de quē diǎn shì bù gòu xì xīn
+Bạn nói đến điểm này rất quan trọng|你谈的这一点很重要|Nǐ tán de zhè yì diǎn hěn zhòng yào
+Điều này giúp tôi tích luỹ kinh nghiệm|这使我积累了经验|Zhè shǐ wǒ jī lěi le jīng yàn`,
+"8": `Trước kì thi đừng căng thẳng|考试前别紧张|Kǎo shì qián bié jǐn zhāng
+Cuối tuần nên thư giãn một chút|周末应该放松一下|Zhōu mò yīng gāi fàng sōng yī xià
+Đẹp quá đi!|多美呀|Duō měi ya
+Bất kể trời mưa hay không, tôi đều đi|不管下不下雨，我都去|Bù guǎn xià bù xià yǔ wǒ dōu qù
+Chúng tôi ra ngoại ô chơi|我们去郊区游玩|Wǒ men qù jiāo qū yóu wán
+Ý kiến này không tệ|这个主意不错|Zhè ge zhǔ yì bù cuò
+Ra ngoài nhớ đội mũ|外出记得戴帽子|Wài chū jì de dài mào zi
+Vì dự án này, anh ấy thường tăng ca|为了这个项目，他经常加班|Wèi le zhè ge xiàng mù tā jīng cháng jiā bān
+Đừng thức khuya, nếu không sẽ bị ốm|别熬夜，否则会生病|Bié áo yè fǒu zé huì shēng bìng
+Mất cơ hội rồi|失去机会了|Shī qù jī huì le
+Nơi này đáng để đến|这个地方值得去|Zhè ge dì fāng zhí de qù
+Cuộc họp tạm dừng mười phút|会议暂停十分钟|Huì yì zàn tíng shí fēn zhōng
+Sau đó chúng tôi đi ngắm phong cảnh|之后我们去看风景|Zhī hòu wǒ men qù kàn fēng jǐng
+Hiệu suất làm việc giảm rồi|工作效率下降了|Gōng zuò xiào lǜ xià jiàng le
+So với mùa hè, mùa thu mát hơn|与夏天相比，秋天更凉快|Yǔ xià tiān xiāng bǐ qiū tiān gèng liáng kuài
+Trời mưa, vì vậy chúng tôi không đi|下雨了，因此我们没去|Xià yǔ le yīn cǐ wǒ men méi qù
+Mẹ nhắc tôi mang ô|妈妈提醒我带伞|Mā mā tí xǐng wǒ dài sǎn
+Con người phải gần gũi với đại tự nhiên|人应该亲近大自然|Rén yīng gāi qīn jìn dà zì rán
+Cảnh sắc ở đây rất đẹp|这里的景色很美丽|Zhè lǐ de jǐng sè hěn měi lì
+Bắc Kinh là thủ đô Trung Quốc|北京是中国的首都|Běi jīng shì zhōng guó de shǒu dū
+Trong nội thành giao thông rất tiện|市区交通很方便|Shì qū jiāo tōng hěn fāng biàn
+Cảnh đẹp trước mắt làm tôi cảm động|眼前的美景让我感动|Yǎn qián de měi jǐng ràng wǒ gǎn dòng
+Chúng tôi đi tham quan điểm du lịch|我们去参观景点|Wǒ men qù cān guān jǐng diǎn
+Đi phương tiện công cộng rất rẻ|乘坐公共交通很便宜|Chéng zuò gōng gòng jiāo tōng hěn pián yi
+Tôi mười phần hài lòng|我十分满意|Wǒ shí fēn mǎn yì
+Thực ra Cố Cung rất rộng|实际上故宫很大|Shí jì shàng gù gōng hěn dà
+Tôi muốn đi Trường Thành|我想去长城|Wǒ xiǎng qù cháng chéng
+Phong cảnh ngoại ô rất đẹp|郊区的风景很美|Jiāo qū de fēng jǐng hěn měi
+Làm thêm quá nhiều khiến người ta căng thẳng|加班太多使人紧张|Jiā bān tài duō shǐ rén jǐn zhāng
+Đội mũ vào đi, nếu không sẽ lạnh|戴上帽子吧，否则会冷|Dài shàng mào zi ba fǒu zé huì lěng
+Cuối tuần đi đâu chơi?|周末去哪儿游玩|Zhōu mò qù nǎ ér yóu wán
+Anh ấy đổi ý rồi|他改主意了|Tā gǎi zhǔ yì le
+Dự án đã tạm dừng|项目暂停了|Xiàng mù zàn tíng le
+Nghe nhạc giúp thư giãn|听音乐可以放松|Tīng yīn yuè kě yǐ fàng sōng
+Ra ngoài nên đi tàu điện ngầm|外出最好乘坐地铁|Wài chū zuì hǎo chéng zuò dì tiě
+Thức khuya làm giảm hiệu suất|熬夜使效率下降|Áo yè shǐ xiào lǜ xià jiàng
+Sau đó tôi lạc mất bạn ấy|之后我和他失去了联系|Zhī hòu wǒ hé tā shī qù le lián xì
+Tham quan Trường Thành rất đáng|参观长城很值得|Cān guān cháng chéng hěn zhí de
+Cảnh ở thủ đô [khác nhau~不同~bù tóng] với quê tôi|首都的景色和我家乡不同|Shǒu dū de jǐng sè hé wǒ jiā xiāng bù tóng
+Xe cộ ở nội thành rất đông|市区的车很多|Shì qū de chē hěn duō`,
+"9": `Chúc bạn hạnh phúc|祝你幸福|Zhù nǐ xìng fú
+Sô-cô-la này làm tôi rất cảm động|这块巧克力让我很感动|Zhè kuài qiǎo kè lì ràng wǒ hěn gǎn dòng
+Anh ấy vừa lãng mạn vừa hài hước|他又浪漫又幽默|Tā yòu làng màn yòu yōu mò
+Giáo viên rất kiên nhẫn với học sinh|老师对学生很有耐心|Lǎo shī duì xué shēng hěn yǒu nài xīn
+Tính cách của cô ấy thu hút tôi|她的性格吸引了我|Tā de xìng gé xī yǐn le wǒ
+Lúc đó tôi đã bỏ lỡ cơ hội|当时我错过了机会|Dāng shí wǒ cuò guò le jī huì
+Tôi thật may mắn|我真幸运|Wǒ zhēn xìng yùn
+Mặc dù rất mệt, anh ấy vẫn đi|尽管很累，他还是去了|Jǐn guǎn hěn lèi tā hái shì qù le
+Đây là trách nhiệm chung của chúng ta|这是我们共同的责任|Zhè shì wǒ men gòng tóng de zé rèn
+Vợ chồng phải hiểu và ủng hộ lẫn nhau|夫妻要相互理解和支持|Fū qī yào xiāng hù lǐ jiě hé zhī chí
+Ấn tượng của tôi về anh ấy rất tốt|我对他的印象很好|Wǒ duì tā de yìn xiàng hěn hǎo
+Món này thật sự ngon|这个菜实在好吃|Zhè ge cài shí zài hǎo chī
+Hôm nay nắng đẹp|今天阳光很好|Jīn tiān yáng guāng hěn hǎo
+Anh ấy làm việc rất có trách nhiệm và tích cực|他工作很负责，很积极|Tā gōng zuò hěn fù zé hěn jī jí
+Từ đó, tình yêu nảy sinh|从此产生了爱情|Cóng cǐ chǎn shēng le ài qíng
+Đây là nơi tôi từng sống|我在此生活过|Wǒ zài cǐ shēng huó guò
+Tình bạn giữa chúng tôi rất sâu|我们之间的友情很深|Wǒ men zhī jiān de yǒu qíng hěn shēn
+Chúc bạn có một cuộc đời tươi đẹp|祝你拥有美好的人生|Zhù nǐ yōng yǒu měi hǎo de rén shēng
+Buổi biểu diễn rất đặc sắc|演出很精彩|Yǎn chū hěn jīng cǎi
+Tình cảm cần vun đắp|感情需要经营|Gǎn qíng xū yào jīng yíng
+Hãy nghĩ đến cảm nhận của đối phương|要考虑对方的感受|Yào kǎo lǜ duì fāng de gǎn shòu
+Đặc biệt là những ngày khó khăn|尤其是困难的日子|Yóu qí shì kùn nán de rì zi
+Tôi từ trước đến nay chưa từng hối hận|我从来没后悔过|Wǒ cóng lái méi hòu huǐ guò
+Tôi ủng hộ bạn|我支持你|Wǒ zhī chí nǐ
+Cô ấy để lại ấn tượng sâu sắc|她给我留下了深刻的印象|Tā gěi wǒ liú xià le shēn kè de yìn xiàng
+Bạn bè nên giúp đỡ lẫn nhau|朋友应该相互帮助|Péng yǒu yīng gāi xiāng hù bāng zhù
+Hạnh phúc là gì?|幸福是什么|Xìng fú shì shén me
+Anh ấy đã bỏ lỡ chuyến xe cuối|他错过了末班车|Tā cuò guò le mò bān chē
+Chúng tôi có sở thích chung|我们有共同的爱好|Wǒ men yǒu gòng tóng de ài hào
+Bố mẹ rất hiểu tôi|父母很理解我|Fù mǔ hěn lǐ jiě wǒ
+Tính cách anh ấy rất [hướng ngoại~外向~wài xiàng]|他的性格很外向|Tā de xìng gé hěn wài xiàng
+Câu chuyện này rất cảm động|这个故事很感动人|Zhè ge gù shì hěn gǎn dòng rén
+Tình yêu cần trách nhiệm|爱情需要责任|Ài qíng xū yào zé rèn
+Thái độ của bạn phải tích cực|你的态度要积极|Nǐ de tài dù yào jī jí
+Những ngày đó thật tươi đẹp|那些日子真美好|Nà xiē rì zi zhēn měi hǎo
+Đối phương chưa trả lời|对方还没回答|Duì fāng hái méi huí dá
+Tôi chưa từng ăn sô-cô-la này|我从来没吃过这种巧克力|Wǒ cóng lái méi chī guò zhè zhǒng qiǎo kè lì
+Lúc đó tôi không hiểu|当时我不懂|Dāng shí wǒ bù dǒng
+Câu chuyện hài hước làm mọi người cười|幽默的故事让大家笑了|Yōu mò de gù shì ràng dà jiā xiào le
+Giữa hai người có hiểu lầm|两人间有误会|Liǎng rén jiān yǒu wù huì`,
+"10": `Chàng trai này rất cao|这个小伙子很高|Zhè ge xiǎo huǒ zi hěn gāo
+Hôm nay nhiệt độ không khí là âm mười độ|今天气温零下十度|Jīn tiān qì wēn líng xià shí dù
+Tôi sắp chết cóng rồi|我快冻死了|Wǒ kuài dòng sǐ le
+Bạn đừng hối hận|你别后悔|Nǐ bié hòu huǐ
+Đây chính là sự khác biệt về nhiệt độ|这就是温度的差别|Zhè jiù shì wēn dù de chā bié
+Áo này rất dày|这件衣服很厚|Zhè jiàn yī fú hěn hòu
+Kì nghỉ đông tôi muốn đến nơi ấm áp|寒假我想去暖和的地方|Hán jià wǒ xiǎng qù nuǎn huo de dì fāng
+Thấp hơn không độ C|低于零摄氏度|Dī yú líng shè shì dù
+Nóng quá, tôi chịu không nổi|太热了，我受不了|Tài rè le wǒ shòu bù liǎo
+Trường tổ chức nhiều loại hoạt động|学校举办各种活动|Xué xiào jǔ bàn gè zhǒng huó dòng
+Ở đây có rất nhiều thực vật|这里有很多植物|Zhè lǐ yǒu hěn duō zhí wù
+Cách đây năm kilômét|离这儿有五公里|Lí zhè ér yǒu wǔ gōng lǐ
+Khí hậu ở đây ấm, mà lại ít mưa|这里气候暖和，而且雨少|Zhè lǐ qì hòu nuǎn huo ér qiě yǔ shǎo
+Ngoài ra, còn một vấn đề|此外，还有一个问题|Cǐ wài hái yǒu yí gè wèn tí
+Anh ấy biết nói tiếng địa phương và tiếng phổ thông|他会说方言和普通话|Tā huì shuō fāng yán hé pǔ tōng huà
+Hôm nay khá lạnh|今天较冷|Jīn tiān jiào lěng
+Cách sử dụng khác nhau dễ gây hiểu lầm|使用方法不同容易引起误会|Shǐ yòng fāng fǎ bù tóng róng yì yǐn qǐ wù huì
+Bạn thân mến, hẹn gặp lại|亲爱的朋友，再见|Qīn ài de péng yǒu zài jiàn
+Xin mời nói lại lần nữa|请再次说明|Qǐng zài cì shuō míng
+Trường đang triển khai hoạt động sống xanh|学校在开展绿色生活活动|Xué xiào zài kāi zhǎn lǜ sè shēng huó huó dòng
+Chúng ta phải bảo vệ môi trường|我们要环保|Wǒ men yào huán bǎo
+Từ chối lãng phí|拒绝浪费|Jù jué làng fèi
+Tiết kiệm tài nguyên|节约资源|Jié yuē zī yuán
+Đi ra ngoài nhớ tắt đèn|出门记得关灯|Chū mén jì de guān dēng
+Ăn sạch cơm trong bát|把饭吃光|Bǎ fàn chī guāng
+Rác thải phải phân loại|垃圾要分类|Lā jī yào fēn lèi
+Trong sinh hoạt hằng ngày|在日常生活中|Zài rì cháng shēng huó zhōng
+Mùa đông nên mặc áo dày|冬天应该穿厚衣服|Dōng tiān yīng gāi chuān hòu yī fú
+Nhiệt độ hôm nay thấp|今天温度很低|Jīn tiān wēn dù hěn dī
+Kì nghỉ đông bắt đầu rồi|寒假开始了|Hán jià kāi shǐ le
+Đừng lãng phí nước|别浪费水|Bié làng fèi shuǐ
+Chúng tôi trồng nhiều loại cây|我们种各种植物|Wǒ men zhǒng gè zhǒng zhí wù
+Anh ấy từ chối tôi|他拒绝了我|Tā jù jué le wǒ
+Tiếng phổ thông của bạn khá tốt|你的普通话较好|Nǐ de pǔ tōng huà jiào hǎo
+Đây chỉ là hiểu lầm|这只是个误会|Zhè zhǐ shì gè wù huì
+Sống xanh bắt đầu từ việc nhỏ|绿色生活从小事做起|Lǜ sè shēng huó cóng xiǎo shì zuò qǐ
+Tiết kiệm điện cũng là bảo vệ môi trường|节约用电也是环保|Jié yuē yòng diàn yě shì huán bǎo
+Câu nói này làm anh ấy chú ý|这句话引起了他的注意|Zhè jù huà yǐn qǐ le tā de zhù yì
+Công ty lại triển khai hoạt động mới|公司再次开展新活动|Gōng sī zài cì kāi zhǎn xīn huó dòng
+Trời ấm rồi|天气暖和了|Tiān qì nuǎn huo le`
 };
 const H4_DIEN_PY = {"申请留学签证":"Shēnqǐng liú xué qiān zhèng","收到入学通知":"Shōudào rùxué tōngzhī","带好证件和材料":"Dài hǎo zhèngjiàn hé cáiliào","大学学生证":"Dàxué xuéshēngzhèng","任何人都可以申请":"Rènhérén dōu kěyǐ shēnqǐng","在食堂吃饭":"Zài shítáng chīfàn","一座山":"Yízuò shān","获得奖学金":"Huòdé jiǎngxuéjīn","他的表现很好":"Tā de biǎoxiàn hěn hǎo","要是你有时间":"Yàoshì nǐ yǒu shíjiān","减轻经济压力":"Jiǎnqīng jīngjì yālì","一起加油":"Yìqǐ jiāyóu","随着经济的发展":"Suízhe jīngjì de fāzhǎn","我的本科专业":"Wǒ de běn kē zhuān yè","硕士课程":"Shuòshì kèchéng","国际贸易研究生":"Guó jì mào yì yánjiūshēng","博士研究生在做研究":"Bóshì yánjiūshēng zài zuò yánjiū","参加交流活动":"Cānjiā jiāo liú huó dòng","通过交流来适应":"Tōngguò jiāoliú lái shìyìng","我将来想当教师":"Wǒ jiānglái xiǎng dāng jiàoshī","成为一名教育家":"Chéngwéi yìmíng jiàoyùjiā","这方面的知识":"Zhèfāngmiàn de zhīshi","另一方面":"Lìng yì fāng miàn","房东出租房子":"Fángdōng chūzū fángzi","房租有点儿贵":"Fángzū yǒudiǎner guì","收拾客厅":"Shōushí kètīng","我想租一套房子":"Wǒ xiǎng zū yítào fángzi","嗯，这个房间很亮":"Ń, zhège fángjiān hěn liàng","我就是毕业了":"Wǒ jiùshì bìyè le","在房子周围种花":"Zài fángzi zhōuwéi zhònghuā","房租便宜，不过有点儿远":"Fángzū piányi, búguò yǒudiǎner yuǎn","恐怕得不到奖学金了":"Kǒngpà débúdào jiǎngxuéjīn le","食堂周围很热闹":"Shítáng zhōuwéi hěn rènào","快要入住了":"Kuàiyào rùzhù le","每天都写日记":"Měitiān dōu xiěrìjì","祝申请签证顺利":"Zhù shēnqǐng qiānzhèng shùnlì","厨房又亮又干净":"Chúfáng yòu liàng yòu gānjìng","一台电视":"Yìtái diànshì","平常我在食堂吃饭":"Píngcháng wǒ zài shítáng chīfàn","基本上收拾好了":"Jīběnshàng shōushí hǎo le","整个房子":"Zhěnggè fángzi","一条新毛巾":"Yìtiáo xīn máojīn","给我一个建议":"Gěi wǒ yígè jiànyì","查看出租信息":"Chákàn chūzū xìnxī","查找研究材料":"Cházhǎo yánjiū cáiliào","接着发通知":"Jiēzhe fā tōngzhī","上学的同时工作":"Shàngxué de tóngshí gōngzuò","位置和价格都很理想":"Wèizhì hé jiàgé dōu hěn lǐxiǎng","由于工资不高":"Yóuyú gōngzī bùgāo","我听懂并记住了":"Wǒ tīngdǒng bìng jìzhù le","很有安全感":"Hěn yǒu ānquángǎn","到十字路口向右转":"Dào shí zì lù kǒu xiàngyòuzhuǎn","直接去目的地":"Zhíjiē qù mùdìdì","正好我熟悉房东":"Zhènghǎo wǒ shúxī fángdōng","正在进行下载":"Zhèngzài jìnxíng xiàzài","用软件支付":"Yòng ruǎnjiàn zhīfù","不仅便宜，而且方便":"Bùjǐn piányi, érqiě fāngbiàn","扫码结账":"Sǎomǎ jiézhàng","购物时订票":"Gòuwù shí dìngpiào","寄快递":"Jì kuàidì","我没带现金":"Wǒ méidài xiànjīn","网购的货到了":"Wǎnggòu de huòdào le","证件、材料等":"Zhèngjiàn, cáiliào děng","甚至改变生活":"Shènzhì gǎibiàn shēnghuó","不要用手指乱指":"Búyào yòng shǒuzhǐ luàn zhǐ","这件事谁管？":"Zhèjiàn shì shuí guǎn?","提供身份证":"Tígōng shēnfènzhèng","个人信息":"Gè rén xìn xī","能否保护":"Néngfǒu bǎohù","于是他改变了密码":"Yúshì tā gǎibiàn le mìmǎ","不要随便扫码":"Búyào suíbiàn sǎomǎ","网络技术":"Wǎngluò jìshù","违反法律的手段":"Wéifǎn fǎlǜ de shǒuduàn","保证安全":"Bǎozhèng ānquán","啊，车停了":"A, chē tíng le","交房租和费用":"Jiāo fángzū hé fèiyòng","网络信号不好":"Wǎngluò xìnhào bùhǎo","感谢你联系我":"Gǎnxiè nǐ liánxì wǒ","联系方式":"Lián xì fāng shì","别客气":"Bié kèqi","剩下一些食物":"Shèngxià yìxiē shíwù","提着一个很重的袋子":"Tí zhe yígè hěn zhòng de dàizi","算了，下次再说":"Suànle, xiàcì zàishuō","同学之间互相帮助":"Tóngxué zhījiān hù xiāng bāng zhù","辛苦你了":"Xīnkǔ nǐ le","出行距离不远":"Chūxíng jùlí bùyuǎn","往往既便宜又方便":"Wǎngwǎng jì piányi yòu fāngbiàn","给电动车充电":"Gěi diàndòngchē chōngdiàn","速度很快":"Sùdù hěn kuài","电动车很流行":"Diàndòngchē hěn liúxíng","省力气又省钱":"Shěng lìqi yòu shěngqián","乘客购买车票":"Chéngkè gòumǎi chēpiào","免费早餐":"Miǎnfèi zǎocān","现在去还来得及":"Xiànzài qù hái láidejí","顺便买点鲜花":"Shùnbiàn mǎidiǎn xiānhuā","心情更加愉快":"Xīnqíng gèngjiā yúkuài","至少要煮十分钟":"Zhìshǎo yào zhǔ shífēnzhōng","专门去吃中餐":"Zhuānmén qù chī zhōngcān","这道菜油太多了":"Zhèdào cài yóu tàiduō le","饭熟了":"Fàn shú le","给客人倒一杯茶":"Gěi kèrén dào yìbēi chá","这个辣椒太辣了":"Zhège làjiāo tài là le","你敢吃水煮鱼吗？":"Nǐ gǎn chī shuǐzhǔyú ma?","我肚子饿了":"Wǒ dùzi è le","顺序相同":"Shùnxù xiāngtóng","够了":"Gòu le","现金不够":"Xiànjīn búgòu","达到要求":"Dádào yāoqiú","聚在一起吃午餐":"Jù zài yì qǐ chī wǔcān","汤凉了":"Tāng liáng le","又酸又咸":"Yòu suān yòu xián","各付各的":"Gèfù gè de","随意一点，别客气":"Suíyì yìdiǎn, bié kèqi","正式的聚餐":"Zhèngshì de jùcān","普通人":"Pǔtōngrén","重视座位安排":"Zhòngshì zuòwèi ānpái","按照年龄安排":"Ànzhào niánlíng ānpái","面对主人坐":"Miànduì zhǔrén zuò","等客人到齐":"Děng kèrén dào qí","互相尊重":"Hùxiāng zūnzhòng","他咳嗽得很厉害":"Tā késou de hěn lìhài","病得很严重":"Bìngde hěn yánzhòng","赶快陪他去医院":"Gǎnkuài péi tā qù yīyuàn","护士给我翻译":"Hùshi gěi wǒ fānyì","表上的性别和国籍":"Biǎoshàng de xìngbié hé guójí","家庭地址":"Jiātíng dìzhǐ","在大厅排队挂号":"Zài dàtīng páiduì guàhào","偶尔出一身汗":"Ǒuěr chū yìshēn hàn","检查结果":"Jiǎnchá jiéguǒ","重要性":"Zhòngyàoxìng","降体温":"Jiàng tǐwēn","不光要吃药，还要打针":"Bùguāng yào chīyào, háiyào dǎzhēn","按时吃药很有效":"Ànshí chīyào hěn yǒuxiào","醒了以后感觉很难受":"Xǐng le yǐhòu gǎnjué hěn nánshòu","座位有点低":"Zuòwèi yǒudiǎn dī","电话打不通":"Diànhuà dǎ bùtōng","治疗过程":"Zhìliáo guòchéng","一部电影":"Yíbù diànyǐng","收费情况":"Shōufèi qíngkuàng","早点睡，第二天好有精神":"Zǎodiǎn shuì, dìèrtiān hǎo yǒu jīngshén","第一步是挂号":"Dìyībù shì guàhào","打扰一下":"Dǎrǎo yíxià","市场调查":"Shìchǎng diàochá","改计划内容":"Gǎi jìhuà nèiróng","对客户很细心":"Duì kèhù hěn xìxīn","他真正的想法":"Tā zhēnzhèng de xiǎngfǎ","及时完成任务":"Jíshí wánchéng rènwù","出差经验":"Chūchāi jīngyàn","采访客户":"Cǎifǎng kèhù","对产品的看法":"Duì chǎnpǐn de kànfǎ","提前通知":"Tíqián tōngzhī","提前半个小时开会":"Tíqián bàngè xiǎoshí kāihuì","便于联系":"Biànyú liánxì","既然来了，就一起谈吧":"Jìrán lái le, jiù yìqǐ tán ba","谈一笔生意":"Tán yìbǐ shēngyì","遇到困难":"Yù dào kùn nán","优点和缺点":"Yōudiǎn hé quēdiǎn","实际效果":"Shí jì xiào guǒ","一份工作":"Yífèn gōngzuò","积累社会经验":"Jīlěi shèhuì jīngyàn","使客户满意":"Shǐ kèhù mǎnyì","进入社会":"Jìnrù shèhuì","管理基础":"Guǎnlǐ jīchǔ","今后提高能力":"Jīnhòu tígāo nénglì","别紧张，放松一下":"Bié jǐnzhāng, fàngsōng yíxià","呀，怎么是你":"Ya, zěnme shì nǐ","不管怎么样都要去":"Bùguǎn zěnmeyàng dōu yào qù","去郊区游玩是个好主意":"Qù jiāoqū yóuwán shì gè hǎo zhǔyi","外出记得戴帽子":"Wàichū jìde dàimàozi","这个项目要加班":"Zhège xiàngmù yào jiābān","不要熬夜，否则会生病":"Búyào áoyè, fǒuzé huì shēngbìng","失去工作":"Shīqù gōngzuò","值得参观":"Zhíde cānguān","暂停之后":"Zàntíng zhīhòu","美丽的大自然风景":"Měilì de dàzìrán fēngjǐng","与昨天相比，效率下降了":"Yǔ zuótiān xiāngbǐ, xiàolǜ xiàjiàng le","因此我提醒他":"Yīncǐ wǒ tíxǐng tā","首都的景色":"Shǒudū de jǐngsè","市区交通":"Shìqū jiāotōng","眼前的美景":"Yǎnqián de měijǐng","乘车去景点":"Chéngchē qù jǐngdiǎn","乘坐地铁十分方便":"Chéngzuò dìtiě shífēn fāngbiàn","实际上长城很长":"Shíjìshàng Chángchéng hěn cháng","参观故宫":"Cānguān Gùgōng","祝你幸福":"Zhù nǐ xìng fú","巧克力让她很感动":"Qiǎokèlì ràng tā hěn gǎndòng","又浪漫又幽默":"Yòu làngmàn yòu yōumò","耐心地吸引客户":"Nàixīn de xīyǐn kèhù","错过当时的机会":"Cuòguò dāngshí de jīhuì","他很幸运":"Tā hěn xìngyùn","尽管性格不同":"Jǐnguǎn xìnggé bùtóng","共同的责任":"Gòngtóng de zérèn","相互理解和支持":"Xiāng hù lǐ jiě hé zhīchí","印象很深":"Yìnxiàng hěn shēn","他又实在又阳光":"Tā yòu shízài yòu yángguāng","积极负责":"Jījí fùzé","从此产生了爱情":"Cóngcǐ chǎnshēng le àiqíng","我们之间的友情":"Wǒmen zhījiān de yǒuqíng","美好精彩的人生":"Měihǎo jīngcǎi de rénshēng","经营感情":"Jīngyíng gǎnqíng","对方的感受":"Duìfāng de gǎnshòu","尤其是这些日子":"Yóuqí shì zhèxiē rìzi","我从来没忘记此事":"Wǒ cónglái méi wàngjì cǐshì","这个小伙子从此很后悔":"Zhège xiǎohuǒzi cóngcǐ hěn hòuhuǐ","气温零下十度":"Qìwēn língxià shídù","冻得受不了":"Dòng de shòubùliǎo","就是，温度很低":"Jiùshì, wēndù hěn dī","差别很大":"Chābié hěn dà","衣服又厚又暖和":"Yīfu yòu hòu yòu nuǎnhuo","寒假去游玩":"Hánjià qù yóuwán","低于零摄氏度":"Dīyú líng shè shì dù","举办各种活动":"Jǔbàn gèzhǒng huódòng","十公里外的植物":"Shígōnglǐ wài de zhíwù","气候暖和，此外风景很美":"Qìhòu nuǎnhuo, cǐwài fēngjǐng hěn měi","方言较难，而普通话很容易":"Fāngyán jiàonán, ér pǔtōnghuà hěn róngyì","使用普通话":"Shǐyòng pǔtōnghuà","引起误会":"Yǐnqǐ wùhuì","亲爱的朋友":"Qīnài de péngyou","再次开展环保活动":"Zàicì kāizhǎn huánbǎo huódòng","绿色出行":"Lǜsè chūxíng","拒绝浪费，节约资源":"Jùjué làngfèi, jié yuē zī yuán","把饭吃光":"Bǎ fàn chīguāng","日常垃圾分类":"Rìcháng lājī fēnlèi","网上也能订票":"Wǎngshàng yě néng dìngpiào","一下就明白了这一点":"Yíxià jiù míngbái le zhè yìdiǎn","大使馆通知我":"Dàshǐguǎn tōngzhī wǒ","准备申请奖学金的材料":"Zhǔnbèi shēnqǐng jiǎngxuéjīn de cáiliào","请带上你的证件":"Qǐng dàishàng nǐ de zhèngjiàn","任何问题":"Rènhé wèntí","学校的食堂很大":"Xuéxiào de shítáng hěn dà","我们去爬那座山":"Wǒmen qù pá nàzuò shān","他申请到奖学金了":"Tā shēnqǐng dào jiǎngxuéjīn le","要是下雨就别去了":"Yàoshì xiàyǔ jiù bié qù le","运动可以减轻压力":"Yùndòng kěyǐ jiǎnqīng yālì","学习压力很大":"Xuéxí yālì hěn dà","加油，你可以的":"Jiāyóu, nǐ kěyǐ de","选课程和专业":"Xuǎn kèchéng hé zhuānyè","她在读硕士":"Tā zài dú shuòshì","他是一位博士":"Tā shì yíwèi bóshì","研究教育问题":"Yánjiū jiàoyù wèntí","适应大学生活":"Shìyìng dàxué shēnghuó","国际交流":"Guó jì jiāo liú","房东在收拾厨房":"Fángdōng zài shōushí chúfáng","每个月交房租":"Měigè yuè jiāo fángzū","我想出租这个房间":"Wǒ xiǎng chūzū zhège fángjiān","毕业以后想当教师":"Bìyè yǐhòu xiǎng dāng jiàoshī","食堂平常很热闹":"Shítáng píngcháng hěn rènào","客厅又大又亮":"Kètīng yòu dà yòu liàng","这周围的价格不便宜":"Zhè zhōuwéi de jiàgé bù piányi","大学的位置":"Dàxué de wèizhì","他的工资很理想":"Tā de gōngzī hěn lǐxiǎng","让我看看专业信息":"Ràng wǒ kànkàn zhuānyè xìnxī","食堂开门了，不过我不饿":"Shítáng kāimén le, búguò wǒ bú è","祝你考试顺利":"Zhù nǐ kǎoshì shùnlì","前面的十字路口":"Qiánmiàn de shí zì lù kǒu","在十字路口向左转":"Zài shí zì lù kǒu xiàngzuǒzhuǎn","直接给房东打电话":"Zhíjiē gěi fángdōng dǎdiànhuà","我对这周围不熟悉":"Wǒ duì zhè zhōuwéi bù shúxī","他正在收拾房间":"Tā zhèngzài shōushí fángjiān","下载这个软件":"Xiàzài zhège ruǎnjiàn","网上支付房租":"Wǎng shàng zhī fù fángzū","网上购物很方便":"Wǎngshàng gòuwù hěn fāngbiàn","订一个房间":"Dìng yígè fángjiān","给学校寄材料":"Gěi xuéxiào jì cáiliào","网购很便宜":"Wǎnggòu hěn piányi","我的密码是什么？":"Wǒ de mìmǎ shì shénme?","保护个人信息":"Bǎohù gè rén xìn xī","法律保护房东":"Fǎlǜ bǎohù fángdōng","学校提供奖学金":"Xuéxiào tígōng jiǎngxuéjīn","技术改变生活":"Jìshù gǎibiàn shēnghuó","请在这儿停一下":"Qǐng zài zhèér tíng yíxià","交申请":"Jiāo shēnqǐng","快递费":"Kuàidìfèi","手机没有信号":"Shǒujī méiyǒu xìnhào","感谢房东的帮助":"Gǎnxiè fángdōng de bāngzhù","改变支付方式":"Gǎibiàn zhīfù fāngshì","只剩下一天了":"Zhǐ shèngxià yìtiān le","这个袋子不重":"Zhège dàizi bú zhòng","再说价格也不便宜":"Zàishuō jiàgé yě bù piányi","辛苦了，休息一下吧":"Xīnkǔ le, xiūxi yíxià ba","保持距离":"Bǎochí jùlí","网购很流行":"Wǎnggòu hěn liúxíng","骑电动车去学校":"Qí diàndòngchē qù xuéxiào","免费充电":"Miǎnfèi chōngdiàn","购买食物":"Gòumǎi shíwù","我忘了买早餐了":"Wǒ wàng le mǎi zǎocān le","来不及吃早餐":"Láibùjí chī zǎocān","乘客的心情":"Chéngkè de xīnqíng","至少等半个小时":"Zhìshǎo děng bàngè xiǎoshí","鸡蛋煮熟了":"Jīdàn zhǔshú le","别放太多油":"Bié fàng tài duō yóu","倒一点儿油":"Dào yìdiǎner yóu","我不敢吃辣椒":"Wǒ bùgǎn chī làjiāo","水煮鱼很辣":"Shuǐzhǔyú hěn là","肚子疼了":"Dùzi téng le","菜有点儿咸":"Cài yǒudiǎner xián","这道菜凉了":"Zhè dào cài liáng le","喝一碗汤":"Hē yìwǎn tāng","食堂提供午餐":"Shítáng tígōng wǔcān","今天我付钱":"Jīntiān wǒ fùqián","座位不够":"Zuòwèi búgòu","主人很客气":"Zhǔrén hěn kèqi","年龄不相同":"Niánlíng bù xiāngtóng","面对压力":"Miànduì yālì","我咳嗽了":"Wǒ késou le","感冒很厉害":"Gǎnmào hěn lìhài","情况严重":"Qíng kuàng yán zhòng","赶快给护士打电话":"Gǎnkuài gěi hùshi dǎdiànhuà","我陪你去排队":"Wǒ péi nǐ qù páiduì","当翻译":"Dāng fānyì","填这张表":"Tián zhè zhāng biǎo","提供地址和电话号码":"Tígōng dìzhǐ hé diàn huà hào mǎ","医院大厅":"Yīyuàn dàtīng","偶尔吃辣的":"Ǒuěr chī là de","全身难受":"Quánshēn nánshòu","有结果了":"Yǒu jiéguǒ le","体温降了":"Tǐwēn jiàng le","别光吃肉":"Bié guāng chī ròu","按时到达":"Ànshí dàodá","他醒了":"Tā xǐng le","感觉很好":"Gǎnjué hěn hǎo","这种治疗方法很有效":"Zhèzhǒng zhìliáo fāngfǎ hěn yǒuxiào","费用低":"Fèiyòng dī","不好意思，打扰你了":"Bù hǎo yì sī, dǎrǎo nǐ le","国际市场计划":"Guójì shìchǎng jìhuà","调查结果":"Diào chá jié guǒ","改密码":"Gǎi mìmǎ","护士很细心":"Hùshi hěn xìxīn","客户正在排队":"Kèhù zhèngzài páiduì","我有一个想法":"Wǒ yǒu yígè xiǎngfǎ","任务很重":"Rènwù hěn zhòng","他出差了":"Tā chūchāi le","新产品很流行":"Xīn chǎnpǐn hěn liúxíng","提前交材料":"Tíqián jiāo cáiliào","既然病了，就休息吧":"Jìrán bìng le, jiù xiūxi ba","生意很难做":"Shēngyì hěn nán zuò","一笔钱":"Yìbǐ qián","这个计划的缺点":"Zhège jìhuà de quēdiǎn","管理能力":"Guǎnlǐ nénglì","考试以前很紧张":"Kǎoshì yǐqián hěn jǐnzhāng","听音乐放松一下":"Tīng yīnyuè fàngsōng yíxià","不管多忙都要吃早餐":"Bùguǎn duōmáng dōu yào chī zǎocān","我家在郊区":"Wǒ jiā zài jiāoqū","出去游玩":"Chūqù yóuwán","我有个好主意":"Wǒ yǒu gè hǎo zhǔyi","这顶帽子很漂亮":"Zhèdǐng màozi hěn piàoliang","今天又要加班":"Jīntiān yòu yào jiābān","熬夜做项目":"Áoyè zuò xiàngmù","失去客户":"Shīqù kèhù","这件事值得研究":"Zhèjiàn shì zhíde yánjiū","暂停一下":"Zàntíng yíxià","一个星期之后":"Yígè xīngqī zhīhòu","工作效率很高":"Gōng zuò xiào lǜ hěn gāo","打电话提醒我":"Dǎdiànhuà tíxǐng wǒ","与以前相比":"Yǔ yǐqián xiāngbǐ","大自然很美丽":"Dàzìrán hěn měilì","中国的首都":"Zhōngguó de shǒudū","交通十分便利":"Jiāotōng shífēn biànlì","骑电动车去市区":"Qí diàndòngchē qù shìqū","吃巧克力":"Chī qiǎokèlì","这个故事很感动人":"Zhège gùshì hěn gǎndòng rén","他很浪漫":"Tā hěn làngmàn","老师很幽默":"Lǎoshī hěn yōumò","耐心解释":"Nàixīn jiěshì","风景吸引了我":"Fēngjǐng xīyǐn le wǒ","当时我不知道":"Dāngshí wǒ bù zhīdào","不要错过":"Búyào cuòguò","幸福的生活":"Xìngfú de shēnghuó","他的性格很好":"Tā de xìnggé hěn hǎo","这是我的责任":"Zhè shì wǒ de zérèn","感谢你的支持":"Gǎnxiè nǐ de zhīchí","第一印象":"Dì yī yìn xiàng","他工作很负责":"Tā gōngzuò hěn fùzé","积极的态度":"Jījí de tàidù","朋友之间":"Péngyou zhījiān","经营友情":"Jīngyíng yǒuqíng","理解别人的感受":"Lǐjiě biérén de gǎnshòu","精彩的人生":"Jīngcǎi de rénshēng","我从来没去过长城":"Wǒ cónglái méi qùguò Chángchéng","他尤其喜欢爬山":"Tā yóuqí xǐhuan páshān","这个小伙子很高":"Zhège xiǎohuǒzi hěn gāo","今天气温二十度":"Jīntiān qìwēn èrshídù","外面冻死了":"Wàimiàn dòngsǐ le","现在后悔也来不及了":"Xiànzài hòuhuǐ yě láibùjí le","房间里的温度":"Fángjiān lǐ de wēndù","文化差别":"Wénhuà chābié","这本书很厚":"Zhè běnshū hěn hòu","寒假你打算做什么？":"Hánjià nǐ dǎsuàn zuò shénme?","今天很暖和":"Jīntiān hěn nuǎnhuo","学校举办交流活动":"Xuéxiào jǔbàn jiāo liú huó dòng","各种植物":"Gèzhǒng zhíwù","离这儿还有五公里":"Lí zhèér háiyǒu wǔgōnglǐ","这里的气候很好":"Zhèlǐ de qìhòu hěn hǎo","他说方言":"Tā shuō fāngyán","你的普通话很标准":"Nǐ de pǔtōnghuà hěn biāozhǔn","今天较冷":"Jīntiān jiào lěng","使用方法":"Shǐyòng fāngfǎ","再次感谢你":"Zàicì gǎnxiè nǐ","拒绝塑料袋":"Jùjué sùliàodài","节约用水":"Jié yuē yòng shuǐ"};
 const h4d = { bai: "", deck: [], i: 0, score: 0, state: 0, hint: 0, wrong: [] };
 function h4dPool(bai) {
-  return Object.keys(H4_DIEN).filter(b => !bai || b === bai).flatMap(b => H4_DIEN[b].split("\n").map(l => { const [vi, zh] = l.split("|"); return { vi, zh: zh.split("/"), bai: b }; }));
+  return Object.keys(H4_DIEN).filter(b => !bai || b === bai).flatMap(b => H4_DIEN[b].split("\n").map(l => { const [vi, zh, py] = l.split("|"); if (py) H4_DIEN_PY[zh.split("/")[0]] = py; return { vi, zh: zh.split("/"), bai: b }; }));
 }
 // Bỏ dấu câu, khoảng trắng; "他/她/它" và "你/您" coi như nhau vì tiếng Việt không phân biệt
 const h4dNorm = s => s.replace(/[\s.,!?;:…。，、！？；：·（）()"“”]/g, "").replace(/[她它]/g, "他").replace(/您/g, "你");
@@ -9540,12 +10140,13 @@ function h4dStart(bai, list) {
   document.getElementById("h4dTitle").textContent = "✍️ Điền từ · HSK 4" + (h4d.bai ? " · Bài " + h4d.bai : " · Tất cả các bài");
   h4dRender();
 }
+const h4dRuby = t => t.replace(/\[([^~\]]+)~([^~]+)~([^\]]+)\]/g, (m, vi, hz, py) => `<ruby style="ruby-position:over;color:#b91c1c">${vi}<rt style="font-size:12px;font-weight:500;line-height:1.3">${hz} ${py}</rt></ruby>`);
 function h4dRender() {
   const q = h4d.deck[h4d.i], n = h4d.deck.length;
   h4d.state = 0; h4d.hint = 0;
   document.getElementById("h4dArea").innerHTML = `<div class="top"><div class="badge">${h4d.i + 1} / ${n}</div><div class="badge">⭐ Đúng: <span id="h4dScore">${h4d.score}</span></div></div>
     <div class="progress"><div class="bar" style="width:${(h4d.i + 1) / n * 100}%"></div></div>
-    <div class="typing-target-card"><div style="font-size:24px;font-weight:700;line-height:1.5">${q.vi}</div><div class="sub" id="h4dHint" style="margin:8px 0 0">${q.zh[0].replace(/[，。？、！]/g, "").length} chữ Hán</div></div>
+    <div class="typing-target-card"><div style="font-size:22px;font-weight:700;line-height:2.8">${h4dRuby(q.vi)}</div><div class="sub" id="h4dHint" style="margin:8px 0 0">${q.zh[0].replace(/[，。？、！]/g, "").length} chữ Hán</div></div>
     <input type="text" class="answer-box" id="h4dInput" lang="zh-CN" autocomplete="off" placeholder="Gõ tiếng Trung vào đây..." onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229){event.preventDefault();h4dEnter()}">
     <div id="h4dFb"></div>
     <div class="controls">
